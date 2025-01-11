@@ -168,6 +168,8 @@ void AdminDashboard::applyUserSearchFilter()
 //  SET ACTIVE SIDEBAR BUTTON
 // ═══════════════════════════════════════════════════════
 void AdminDashboard::setActiveSidebarBtn(QPushButton *active) {
+    // Revisit every button on selection so the old page loses its active property and its
+    // styling in the same pass.
     for (auto btn : {navDashBtn, navUsersBtn, navPostsBtn, navModerationBtn, navNewsBtn}) {
         btn->setProperty("active", btn == active);
         btn->style()->unpolish(btn);
