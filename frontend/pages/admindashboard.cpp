@@ -154,6 +154,8 @@ void AdminDashboard::applyUserSearchFilter()
         // searchable data.
         if (!w)
             continue;
+        // Clearing the query must also restore rows hidden by the previous search, even if
+        // their search text is empty.
         if (q.isEmpty()) {
             w->setVisible(true);
             continue;
