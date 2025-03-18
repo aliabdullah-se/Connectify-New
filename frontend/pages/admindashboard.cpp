@@ -107,6 +107,8 @@ void AdminDashboard::clearModPosts() {
 
 void AdminDashboard::clearModerationLists() {
     if (!reportRowsLayout || !appealRowsLayout) return;
+    // Each list ends with a stretch. Leave that last item in place because new rows are
+    // inserted immediately before it.
     while (reportRowsLayout->count() > 1) {
         QLayoutItem *it = reportRowsLayout->takeAt(0);
         delete it->widget();
