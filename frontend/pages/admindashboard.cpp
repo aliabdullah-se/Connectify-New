@@ -74,6 +74,8 @@ void AdminDashboard::addUserRow(int userID, QString name, QString email, QString
 void AdminDashboard::addModPost(int postID, int ownerID, QString ownerName,
                                 QString content, QString imagePath, int likes, int comments)
 {
+    // The count is the next free slot. Dividing by two selects the row and the remainder
+    // alternates between its two columns.
     int row = modPostCount / 2;
     int col = modPostCount % 2;
     modPostsLayout->addWidget(
