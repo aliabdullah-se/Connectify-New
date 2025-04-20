@@ -351,6 +351,8 @@ public:
     // Mark all notifications for a user as seen
     void markAllSeen(int userID)
     {
+        // Marking a notification as seen preserves the record so it can still appear in
+        // history.
         for (int i = 0; i < notifCount; i++)
             if (notifications[i]->targetUserID == userID)
                 notifications[i]->seen = true;
