@@ -91,6 +91,8 @@ public:
         cout << "Content   : " << content << endl;
         cout << "Likes     : " << likeCount << endl;
         cout << "Comments  :" << endl;
+        // Only the populated prefix contains submitted comments. The remaining slots are
+        // reserved for future replies.
         for (int i = 0; i < commentCount; i++)
             cout << "  - " << comments[i] << endl;
     }
