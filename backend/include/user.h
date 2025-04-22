@@ -69,6 +69,8 @@ public:
 
     bool hasLiked(int userID)
     {
+        // Look up a reader's ID independently of the displayed total, which cannot identify
+        // voters.
         for (int id : likedBy)
         {
             if (id == userID)
