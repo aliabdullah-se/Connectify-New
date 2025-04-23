@@ -57,6 +57,8 @@ public:
         {
             if (*it == userID)
             {
+                // Erasing invalidates the current iterator. The immediate return avoids
+                // advancing it after removal.
                 likedBy.erase(it);
                 likeCount--;
                 return false;
