@@ -614,6 +614,8 @@ int main()
             saveData();
 
             cout << "\nGoodbye!\n";
+            // Each account needs destruction before releasing the array that holds its
+            // address.
             for (int i = 0; i < userCount; i++)
                 delete users[i];
             delete[] users;
