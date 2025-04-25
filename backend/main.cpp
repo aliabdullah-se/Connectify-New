@@ -601,6 +601,8 @@ int main()
             loggedInIndex = handleLogin();
             if (loggedInIndex != -1)
             {
+                // The console dispatch recognizes two spellings of the admin role and sends
+                // other values to the user dashboard.
                 if (users[loggedInIndex]->role == "admin" ||
                     users[loggedInIndex]->role == "Admin")
                     adminDashboard();
