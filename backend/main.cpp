@@ -432,6 +432,8 @@ void handleDeleteMyAccount()
 void handleAdminViewAllPosts()
 {
     cout << "\n===== ALL POSTS =====" << endl;
+    // A nonempty registry can still have no posts. Track whether the inner loop displayed
+    // anything.
     bool any = false;
     for (int i = 0; i < userCount; i++)
     {
