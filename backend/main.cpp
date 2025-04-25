@@ -420,6 +420,8 @@ void handleDeleteMyAccount()
     cin >> confirm;
     if (confirm == 'y' || confirm == 'Y')
     {
+        // Keep the deletion index locally while invalidating the session before the account
+        // array shifts.
         int index = loggedInIndex;
         loggedInIndex = -1;
         deleteAccount(index);
