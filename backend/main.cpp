@@ -387,6 +387,8 @@ void handleCommentPost()
     {
         if (target->posts[i]->postID == postID)
         {
+            // Store the visible name with the comment text. A subsequent rename will leave
+            // this attribution unchanged.
             target->posts[i]->addComment(
                 users[loggedInIndex]->userName + ": " + comment);
             cout << "Comment added!" << endl;
