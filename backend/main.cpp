@@ -310,6 +310,8 @@ void handleLikePost()
             break;
         }
     }
+    // Self-likes need no friendship entry. Other authors must appear in the active user's
+    // friend list.
     if (!isFriend && target != users[loggedInIndex])
     {
         cout << "You can only like posts of your friends." << endl;
