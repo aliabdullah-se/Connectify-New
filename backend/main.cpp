@@ -318,6 +318,7 @@ void handleLikePost()
     }
 
     bool found = false;
+    // Search only the chosen author's posts so the supplied name and post ID must agree.
     for (int i = 0; i < target->postCount; i++)
     {
         if (target->posts[i]->postID == postID)
