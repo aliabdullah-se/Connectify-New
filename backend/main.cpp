@@ -337,6 +337,8 @@ void handleLikePost()
             {
                 cout << "Post unliked!" << endl;
             }
+            // Both liking and unliking establish that the post exists. Neither should trigger
+            // the missing-post message.
             found = true;
             break;
         }
