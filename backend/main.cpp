@@ -246,6 +246,8 @@ void handleFriendList()
     }
     else
     {
+        // Iterate over this user's friend list to preserve its order independently of the
+        // account registry.
         for (int i = 0; i < u->friendCount; i++)
             cout << "- " << u->friends[i]->userName << endl;
     }
