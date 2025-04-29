@@ -125,6 +125,7 @@ int handleLogin()
     cin >> password;
 
     int index = login(username, password);
+    // Zero is the first account index. Only the negative sentinel indicates a failed login.
     if (index == -1)
     {
         cout << "Invalid credentials." << endl;
