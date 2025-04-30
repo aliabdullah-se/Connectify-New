@@ -109,6 +109,8 @@ void handleSignup()
     cout << "Enter Role (user/admin): ";
     cin >> role;
 
+    // Post-increment reserves the ID before signup runs, even if signup subsequently rejects
+    // the name.
     signup(nextID++, username, password, role, "");
     pause();
 }
