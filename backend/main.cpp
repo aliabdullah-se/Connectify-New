@@ -33,6 +33,7 @@ void clearScreen()
 void pause()
 {
     cout << "\nPress Enter to continue...";
+    // Formatted input normally leaves a newline. Consume it before waiting for the next Enter.
     cin.ignore();
     cin.get();
 }
