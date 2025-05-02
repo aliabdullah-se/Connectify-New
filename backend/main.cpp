@@ -19,6 +19,8 @@ User *findUserByName(string name)
 
 int findIndexByName(string name)
 {
+    // A successful lookup returns a position in users. Account deletion can change that
+    // position.
     for (int i = 0; i < userCount; i++)
         if (users[i]->userName == name)
             return i;
