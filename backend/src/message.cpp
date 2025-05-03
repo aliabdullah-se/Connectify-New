@@ -52,6 +52,8 @@ void MessageSystem::removeMessagesForGroup(int groupID) {
     // Only that prefix remains live once msgCount is reset.
     int kept = 0;
     for (int i = 0; i < msgCount; i++) {
+        // Compare against the encoded group ID to avoid deleting direct messages to a user
+        // with the same number.
         if (msg[i]->receiverID == -groupID) {
             delete msg[i];
             continue;
