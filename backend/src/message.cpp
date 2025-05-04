@@ -29,6 +29,8 @@ bool MessageSystem::sendMessage(User* from, User* to, string text) {
         cout << "only connected users can message" << endl;
         return false;
     }
+    // Allocate space only after validating delivery so rejection leaves the message array
+    // unchanged.
     resize();
     msg[msgCount++] = new Message(from->userID, to->userID, text, std::time(nullptr));
     cout << "message sent" << endl;
