@@ -2,6 +2,8 @@
 #include <ctime>
 
 void MessageSystem::resize() {
+    // Growth adds one pointer slot without copying message bodies. Each append still visits
+    // every earlier pointer.
     Message** temp = new Message * [msgCount + 1];
     for (int i = 0; i < msgCount; i++)
         temp[i] = msg[i];
