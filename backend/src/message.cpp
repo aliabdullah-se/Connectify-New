@@ -10,6 +10,8 @@ void MessageSystem::resize() {
 }
 
 bool MessageSystem::sendMessage(User* from, User* to, string text) {
+    // A direct message needs two distinct live endpoints before the friendship lookup can
+    // begin.
     if (!from || !to || from == to) {
         cout << "invalid users" << endl;
         return false;
