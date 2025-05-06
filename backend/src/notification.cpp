@@ -164,6 +164,8 @@ void NotificationSystem::loadFromFile(const string& filename) {
             msg = notif_decode(tail);
         }
 
+        // Loading appends to the current collection. Reading the same file twice without
+        // clearing it duplicates records.
         resize();
         Notification* n = new Notification();
         n->targetUserID = tid;
