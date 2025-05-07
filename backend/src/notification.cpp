@@ -142,6 +142,8 @@ void NotificationSystem::loadFromFile(const string& filename) {
         bool   seen = stoi(line.substr(p2 + 1, p3 - p2 - 1)) != 0;
 
         string tail = line.substr(p3 + 1);
+        // Legacy rows have no action fields. Start with an ordinary notification and no
+        // related account.
         int    kind = NotifNormal;
         int    rel  = -1;
         string msg;
