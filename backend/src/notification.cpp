@@ -138,6 +138,7 @@ void NotificationSystem::loadFromFile(const string& filename) {
         if (p3 == string::npos) continue;
 
         int    tid  = stoi(line.substr(0, p1));
+        // Parse timestamps at long long width before converting them to the platform's time_t.
         time_t ts   = (time_t)stoll(line.substr(p1 + 1, p2 - p1 - 1));
         bool   seen = stoi(line.substr(p2 + 1, p3 - p2 - 1)) != 0;
 
