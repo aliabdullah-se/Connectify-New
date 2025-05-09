@@ -123,6 +123,7 @@ void NotificationSystem::loadFromFile(const string& filename) {
     ifstream f(filename);
     if (!f) return;
 
+    // Discard the separator after the numeric count before switching to whole-line reads.
     int cnt; f >> cnt; f.ignore();
     for (int i = 0; i < cnt; i++) {
         string line;
