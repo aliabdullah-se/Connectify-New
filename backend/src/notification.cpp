@@ -108,6 +108,8 @@ void NotificationSystem::saveToFile(const string& filename) {
     ofstream f(filename);
     if (!f) { cout << "[Save] Cannot open " << filename << endl; return; }
 
+    // Save the active count first so the reader knows exactly how many rows belong to this
+    // snapshot.
     f << notifCount << "\n";
     for (int i = 0; i < notifCount; i++) {
         f << notifications[i]->targetUserID << "|"
