@@ -44,6 +44,8 @@ void NotificationSystem::removeFriendRequestNotifications(int targetUserID, int 
             delete n;
             continue;
         }
+        // The write cursor never overtakes read. This keeps unrelated notifications in their
+        // original order.
         notifications[write++] = n;
     }
     notifCount = write;
