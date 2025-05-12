@@ -29,6 +29,8 @@ void NotificationSystem::addFriendRequestNotification(int targetUserID, int from
     Notification* n = new Notification();
     n->targetUserID = targetUserID;
     n->kind = NotifFriendRequest;
+    // Preserve the requester's ID separately so resolving a request never depends on parsing
+    // its display text.
     n->relatedUserID = fromUserID;
     n->message = message;
     n->timestamp = std::time(nullptr);
