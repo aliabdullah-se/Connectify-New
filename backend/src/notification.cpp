@@ -17,6 +17,8 @@ void NotificationSystem::addNotification(int targetID, string msg) {
     resize();
     Notification* n = new Notification();
     n->targetUserID = targetID;
+    // Ordinary notifications have no associated requester. The recipient ID remains
+    // independent of that sentinel.
     n->kind = NotifNormal;
     n->relatedUserID = -1;
     n->message = msg;
