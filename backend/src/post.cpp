@@ -96,6 +96,8 @@ void User::showNewsFeed()
     {
         for (int j = i + 1; j < total; j++)
         {
+            // Newer timestamps move toward the front. Equal times have no secondary ordering
+            // key.
             if (feed[i]->timestamp < feed[j]->timestamp)
             {
                 Post *ptemp = feed[i];
