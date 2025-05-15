@@ -84,6 +84,8 @@ void User::showNewsFeed()
         }
     }
 
+    // Append the reader's posts before sorting so they compete with followed posts by
+    // timestamp.
     for (int i = 0; i < postCount; i++)
     {
         feed[idx] = posts[i];
