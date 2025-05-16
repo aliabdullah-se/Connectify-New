@@ -60,6 +60,8 @@ void User::showNewsFeed()
     // include own posts
     total += postCount;
 
+    // Check after counting both sources. A reader who follows nobody can still have a nonempty
+    // feed.
     if (total == 0)
     {
         cout << "No posts available\n";
