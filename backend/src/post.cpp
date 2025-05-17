@@ -26,6 +26,8 @@ bool User::deletePost(int postID)
     {
         if (posts[i]->postID == postID)
         {
+            // Any borrowed pointer to this post expires here, even though the posts array
+            // itself stays allocated.
             delete posts[i];
             // Close the gap without reordering the remaining posts. The last
             // destination is postCount - 2 so its source is still in bounds.
