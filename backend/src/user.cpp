@@ -481,6 +481,8 @@ void ModerationSystem::removeAppealsFor(int userID) {
         }
         // else: skip it (effectively removing it)
     }
+    // Shrink only after filtering so later appeals remain readable while earlier gaps are
+    // filled.
     pendingAppeals.resize(write); // shrink vector to only kept elements
 }
 
