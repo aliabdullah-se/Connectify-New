@@ -1781,6 +1781,8 @@ void MainWindow::showAdminDashboard() {
         totalPosts += users[i]->postCount;
     for (int i = 0; i < userCount; i++)
         if (users[i]->isBanned) bannedUsers++;
+    // This counter covers all posts. The card list below skips admin authors, so its visible
+    // size can differ from this total.
     postsToReview = totalPosts;
 
     adminPage->setStats(userCount, totalPosts, bannedUsers, postsToReview);
