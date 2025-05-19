@@ -447,6 +447,7 @@ void ModerationSystem::clearReportsAgainst(int reportedUserID) {
 
 int ModerationSystem::reportCountAgainst(int reportedUserID) const {
     int c = 0;
+    // Count the reports naming this account as the subject, regardless of who submitted them.
     for (const auto& r : reports)
         if (r.reportedID == reportedUserID) c++;
     return c;
