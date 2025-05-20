@@ -391,6 +391,8 @@ bool GroupSystem::removeMember(int groupID, User* actor, int memberUserID) {
     for (int i = 0; i < (int)g->memberIDs.size(); i++) {
         if (g->memberIDs[i] == memberUserID) {
             // Shift all elements after position i one step to the left
+            // Shift later members to preserve roster order. Shrinking alone would discard the
+            // final member.
             for (int j = i; j < (int)g->memberIDs.size() - 1; j++) {
                 g->memberIDs[j] = g->memberIDs[j + 1];
             }
