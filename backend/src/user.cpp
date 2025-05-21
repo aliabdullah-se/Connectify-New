@@ -368,6 +368,8 @@ bool GroupSystem::addMembersToGroup(int groupID, User* actor, const vector<int>&
         if (fid == actor->userID) continue;
         if (isMember(g, fid)) continue;
 
+        // Check the inviting member's friendships here, even when someone else founded the
+        // group.
         bool isFriend = false;
         for (int i = 0; i < actor->friendCount; i++)
             if (actor->friends[i]->userID == fid) { isFriend = true; break; }
