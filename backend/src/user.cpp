@@ -352,6 +352,8 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
 bool GroupSystem::setGroupName(int groupID, User* actor, const string& newName) {
     if (newName.empty()) return false;
     Group* g = findGroup(groupID);
+    // Any current member can rename a group. Removing another member has a separate creator
+    // check.
     if (!g || !actor || !isMember(g, actor->userID)) return false;
     g->name = newName;
     return true;
