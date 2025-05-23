@@ -340,6 +340,7 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
 
     resizeGroups();
     Group* g = new Group();
+    // Allocate a group ID only after validating the roster so a rejected group consumes no ID.
     g->groupID   = nextGroupID++;
     g->name      = name;
     g->iconPath  = iconPath;
