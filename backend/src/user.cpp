@@ -323,6 +323,8 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
     members.push_back(creator->userID);
 
     for (int fid : friendUserIDs) {
+        // The creator is already in the initial roster. A repeated creator ID cannot count as
+        // an invitee.
         if (fid == creator->userID) continue;
         bool isFriend = false;
         for (int i = 0; i < creator->friendCount; i++)
