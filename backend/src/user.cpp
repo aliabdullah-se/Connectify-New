@@ -303,6 +303,8 @@ void GroupSystem::resizeGroups() {
 
 bool GroupSystem::isMember(Group* g, int userID) {
     if (!g) return false;
+    // Membership follows persistent user IDs, so compacting the account registry cannot change
+    // the group roster.
     for (int id : g->memberIDs)
         if (id == userID) return true;
     return false;
