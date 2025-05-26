@@ -288,6 +288,8 @@ GroupSystem::GroupSystem() {
 }
 
 GroupSystem::~GroupSystem() {
+    // Group records and the pointer table are separate allocations. Destroy the records while
+    // they are reachable.
     for (int i = 0; i < groupCount; i++)
         delete groups[i];
     delete[] groups;
