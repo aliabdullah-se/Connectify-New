@@ -264,6 +264,7 @@ void adminDelete(int adminIndex, string u) {
     for (int i = 0; i < userCount; i++)
         if (users[i]->userName == u) { index = i; break; }
     if (index == -1) { cout << "No such user found." << endl; return; }
+    // The target's role is checked separately from the acting administrator's role.
     if (users[index]->role == "admin" || users[index]->role == "Admin") return;
 
     deleteAccount(index);
