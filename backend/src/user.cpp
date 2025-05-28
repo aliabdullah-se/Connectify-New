@@ -249,6 +249,7 @@ void deleteAccount(int index) {
     removeUserReferences(users[index]->userID);
     // User destructor already frees posts; avoid double-delete crash.
     delete users[index];
+    // User IDs remain stable even though every later account moves down one array position.
     for (int i = index; i < userCount - 1; i++)
         users[i] = users[i + 1];
     userCount--;
