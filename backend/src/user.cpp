@@ -203,6 +203,7 @@ void removeUserReferences(int targetID) {
     // New: write-pointer loop — keep only elements we want
     int writeR = 0;
     for (int i = 0; i < (int)modSystem.reports.size(); i++) {
+        // Account deletion invalidates a report when the user appears on either side of it.
         bool involvedInReport = (modSystem.reports[i].reporterID == targetID ||
                                  modSystem.reports[i].reportedID == targetID);
         if (!involvedInReport) {
