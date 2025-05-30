@@ -172,6 +172,8 @@ void signup(int id, string usern, string pass, string rol, string email) {
         return;
     }
 
+    // Normalize a copy for role selection so mixed-case input reaches the same constructor
+    // branch.
     string roleLower = rol;
     for (char& c : roleLower) c = tolower(c);
 
