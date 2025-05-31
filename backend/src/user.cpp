@@ -161,6 +161,8 @@ void resizeUsers() {
     User** temp = new User * [userCount + 1];
     for (int i = 0; i < userCount; i++)
         temp[i] = users[i];
+    // Only the registry array moves. Existing friend pointers still refer to the same user
+    // objects.
     delete[] users;
     users = temp;
 }
