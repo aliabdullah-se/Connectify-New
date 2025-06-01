@@ -114,6 +114,8 @@ void User::acceptRequest(User* u) {
 void User::rejectRequest(User* u) {
     for (int i = 0; i < requestCount; i++) {
         if (request[i] == u) {
+            // Move later requests left in arrival order. Removing the last one needs only the
+            // count change.
             for (int j = i; j < requestCount - 1; j++)
                 request[j] = request[j + 1];
             requestCount--;
