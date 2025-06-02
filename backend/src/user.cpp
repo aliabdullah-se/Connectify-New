@@ -89,6 +89,7 @@ void User::acceptRequest(User* u) {
     for (int i = 0; i < friendCount; i++)
         if (friends[i] == u) { cout << "Already friends." << endl; return; }
 
+    // Confirm the invitation is still pending before updating either friendship list.
     bool found = false;
     for (int i = 0; i < requestCount; i++)
         if (request[i] == u) { found = true; break; }
