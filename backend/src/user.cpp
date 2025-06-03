@@ -64,6 +64,8 @@ bool User::sendRequest(User* u) {
     for (int i = 0; i < u->requestCount; i++)
         if (u->request[i] == this) { cout << "Request already sent." << endl; return false; }
 
+    // Store a pending invitation on the recipient. The sender's own request list contains
+    // incoming invitations.
     u->resize(u->request, u->requestCount);
     u->request[u->requestCount++] = this;
     cout << "Request sent successfully." << endl;
