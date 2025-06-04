@@ -42,6 +42,8 @@ static void ensureDefaultAdminAccount() {
 // ==================== USER METHODS ====================
 
 void User::resize(User**& u, int count) {
+    // Growing by one slot copies the full pointer list. Repeated appends therefore take
+    // quadratic time.
     User** temp = new User * [count + 1];
     for (int i = 0; i < count; i++)
         temp[i] = u[i];
