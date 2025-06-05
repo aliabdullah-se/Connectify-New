@@ -480,6 +480,8 @@ void MessagePage::scrollToBottom() {
 }
 
 QString MessagePage::makeInitials(const QString &name) {
+    // Ignore repeated spaces before indexing each name part. Only the first two initials reach
+    // the avatar.
     QStringList parts = name.split(" ", Qt::SkipEmptyParts);
     QString initials;
     for (auto &p : parts) initials += p[0].toUpper();
