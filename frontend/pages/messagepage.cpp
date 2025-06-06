@@ -437,6 +437,7 @@ void MessagePage::onManageGroupClicked() {
 }
 
 void MessagePage::onSendClicked() {
+    // Trim before testing emptiness so whitespace alone cannot create an outgoing bubble.
     QString text = messageInput->text().trimmed();
     if (text.isEmpty()) return;
 
