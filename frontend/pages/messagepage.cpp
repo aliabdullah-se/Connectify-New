@@ -407,6 +407,8 @@ void MessagePage::openGroupConversation(int groupID,
         renameGroupBtn->setVisible(true);
     if (addMembersBtn)
         addMembersBtn->setVisible(true);
+    // Group members can see the rename and invite controls. The roster management button has a
+    // separate creator flag.
     if (manageGroupBtn)
         manageGroupBtn->setVisible(creatorCanManageMembers);
 
