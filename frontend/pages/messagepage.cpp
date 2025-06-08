@@ -384,6 +384,8 @@ void MessagePage::openGroupConversation(int groupID,
     chatNameLabel->setText(groupName);
     const QString sub = QString::number(memberCount) + " members · Group chat";
     chatStatusLabel->setText(sub);
+    // This reused status label shows a member count for groups. Clear any online styling
+    // inherited from a direct chat.
     chatStatusLabel->setObjectName("statusOffline");
     chatStatusLabel->style()->unpolish(chatStatusLabel);
     chatStatusLabel->style()->polish(chatStatusLabel);
