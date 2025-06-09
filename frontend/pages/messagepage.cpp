@@ -377,6 +377,8 @@ void MessagePage::openGroupConversation(int groupID,
                                        int memberCount,
                                        bool creatorCanManageMembers)
 {
+    // The contact list uses negative group keys. Group actions still need the original
+    // positive ID.
     m_openChatUserID = -groupID;
     m_chatKind       = ChatKind::Group;
     m_activeGroupId  = groupID;
