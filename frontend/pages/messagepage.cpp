@@ -348,6 +348,8 @@ void MessagePage::openConversation(int userID,
             chatAvatarLabel->setText("");
             chatAvatarLabel->setPixmap(circle);
         } else {
+            // Clear the previous contact's photo before showing initials for an unreadable
+            // avatar.
             chatAvatarLabel->setPixmap(QPixmap());
             chatAvatarLabel->setText(makeInitials(contactName));
         }
