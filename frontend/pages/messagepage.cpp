@@ -331,6 +331,8 @@ void MessagePage::openConversation(int userID,
                                     const QString &avatarPath,
                                     bool isOnline)
 {
+    // A direct conversation replaces the group destination even when the same page stays on
+    // screen.
     m_openChatUserID = userID;
     m_chatKind       = ChatKind::Dm;
     m_activeGroupId  = -1;
