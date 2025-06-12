@@ -316,6 +316,8 @@ void MessagePage::addMessage(const QString &text,
 // ═══════════════════════════════════════════════════════
 void MessagePage::clearMessages() {
     QLayoutItem *item;
+    // takeAt transfers the layout item to the caller. A spacer has an item but no widget to
+    // delete.
     while ((item = messagesLayout->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
