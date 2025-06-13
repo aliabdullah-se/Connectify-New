@@ -275,6 +275,8 @@ void MessagePage::addContact(int userID, const QString &name,
 }
 
 void MessagePage::clearContacts() {
+    // Removing a widget from a layout does not destroy it. Release each contact before
+    // dropping the pointers.
     for (auto *item : chatItems) {
         chatListLayout->removeWidget(item);
         delete item;
