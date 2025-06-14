@@ -266,6 +266,8 @@ void MessagePage::addContact(int userID, const QString &name,
     ChatListItem *item = new ChatListItem(
         userID, name, avatarPath, lastMessage, time, isOnline);
 
+    // Wire each contact as it is constructed so rebuilding the list also restores click
+    // handling.
     connect(item, &ChatListItem::clicked,
             this, &MessagePage::onContactClicked);
 
