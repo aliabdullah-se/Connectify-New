@@ -237,6 +237,7 @@ void MessagePage::resetForNewSession() {
     m_currentUserName.clear();
     clearContacts();
     clearMessages();
+    // Return to the empty panel and discard any unsent text from the previous session.
     conversationWidget->hide();
     placeholderWidget->show();
     messageInput->clear();
