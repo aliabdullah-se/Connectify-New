@@ -178,6 +178,8 @@ ChatListItem::ChatListItem(int userID,
 void ChatListItem::setActive(bool active) {
     m_active = active;
     setProperty("active", active);
+    // Reapply the stylesheet after the active property changes so the same widget can lose its
+    // highlight.
     style()->unpolish(this);
     style()->polish(this);
 }
