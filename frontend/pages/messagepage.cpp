@@ -166,6 +166,8 @@ ChatListItem::ChatListItem(int userID,
     msgLbl->setMaximumWidth(160);
 
     // Elide long messages
+    // Measure the preview in the label's font so wide characters consume more of the available
+    // row.
     QFontMetrics fm(msgLbl->font());
     msgLbl->setText(fm.elidedText(lastMessage, Qt::ElideRight, 160));
 
