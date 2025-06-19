@@ -1751,6 +1751,8 @@ void MainWindow::showAdminDashboard() {
         // Also collect the reasons for all reports against this user
         QStringList reasons;
         for (const auto& r : modSystem.reports) {
+            // A blank reason still contributes to the report count above. Skip it here to
+            // avoid empty separators in the summary.
             if (r.reportedID == rid && !r.reason.empty())
                 reasons.append(QString::fromStdString(r.reason));
         }
