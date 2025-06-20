@@ -36,6 +36,7 @@ static QPixmap loadPixmapRobust(const QString &rawPath)
     if (!pm.isNull())
         return pm;
 
+    // Try the image decoder before giving up on a path that failed to load as a pixmap.
     QImage img(path);
     if (!img.isNull())
         return QPixmap::fromImage(img);
