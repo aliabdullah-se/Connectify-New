@@ -447,6 +447,8 @@ void NewsFeedPage::onSelectMediaClicked() {
         QPixmap px(path);
         if (!px.isNull()) {
             imagePreviewLabel->setPixmap(
+                // Fit both dimensions within the preview area without stretching a portrait
+                // photo to landscape.
                 px.scaled(300, 160, Qt::KeepAspectRatio, Qt::SmoothTransformation)
             );
             imagePreviewLabel->show();
