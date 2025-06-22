@@ -436,6 +436,7 @@ void NewsFeedPage::onSelectMediaClicked() {
     if (path.isEmpty()) return;
 
     QFileInfo fi(path);
+    // Normalize the suffix so uppercase video extensions follow the same preview path.
     QString ext = fi.suffix().toLower();
     
     if (ext == "mp4" || ext == "avi" || ext == "mkv" || ext == "mov") {
