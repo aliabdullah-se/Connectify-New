@@ -433,6 +433,7 @@ void NewsFeedPage::onSelectMediaClicked() {
         this, "Select Media", "",
         "Media Files (*.png *.jpg *.jpeg *.mp4 *.avi *.mkv *.mov)"
     );
+    // Canceling the file picker leaves both the preview and the current draft unchanged.
     if (path.isEmpty()) return;
 
     QFileInfo fi(path);
