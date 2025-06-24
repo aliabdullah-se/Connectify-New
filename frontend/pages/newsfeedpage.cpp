@@ -403,6 +403,7 @@ void NewsFeedPage::onPostBtnClicked() {
     // all absent.
     if (content.isEmpty() && m_selectedImagePath.isEmpty() && m_selectedVideoPath.isEmpty()) return;
 
+    // Send the text and attachment paths before clearing the composer for the next post.
     emit createPostClicked(content, m_selectedImagePath, m_selectedVideoPath);
 
     // Clear the compose box
