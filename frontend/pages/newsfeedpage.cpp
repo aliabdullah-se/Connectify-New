@@ -388,6 +388,7 @@ void NewsFeedPage::setNotifBadge(int count) {
         m_notifBadge->show();
         // Reposition badge to top-right of button
         if (m_notifBtn) {
+            // Place the badge relative to the button's right edge when its width is available.
             int bx = m_notifBtn->width() - 22;
             m_notifBadge->move(bx < 0 ? 150 : bx, 4);
         }
