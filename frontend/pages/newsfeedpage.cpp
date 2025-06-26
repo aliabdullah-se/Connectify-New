@@ -356,6 +356,8 @@ void NewsFeedPage::addPost(int postID,
 void NewsFeedPage::clearFeed() {
     QLayoutItem *item;
     while ((item = feedLayout->takeAt(0)) != nullptr) {
+        // Detach the layout item immediately but let Qt destroy the card after pending event
+        // handlers return.
         if (item->widget()) item->widget()->deleteLater();
         delete item;
     }
