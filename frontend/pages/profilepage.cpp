@@ -180,6 +180,8 @@ void ProfilePage::clearFriends() {
         QLayoutItem *item = friendsLayout->takeAt(0);
         QWidget *w = item ? item->widget() : nullptr;
 
+        // Retain the existing View All control and its signal connections while discarding the
+        // individual friend rows.
         if (w && w != viewAllFriendsBtn) {
             w->deleteLater();
         } else if (w == viewAllFriendsBtn) {
