@@ -168,6 +168,8 @@ void ProfilePage::clearPosts() {
         if (item->widget()) item->widget()->deleteLater();
         delete item;
     }
+    // Restore the trailing spacer even when no replacement posts arrive so a short list stays
+    // top-aligned.
     postsLayout->addStretch();
 }
 
