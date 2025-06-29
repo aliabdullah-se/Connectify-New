@@ -100,6 +100,8 @@ void ProfilePage::loadProfile(int    userID,
 
     // Always show back button (even on My Profile) so user can return easily.
     backBtn->setVisible(true);
+    // Profile editing follows ownership even when the same header previously showed another
+    // account.
     editBtn->setVisible(isOwn);
     editBtn->setText("✏️  Edit Profile");
     // Editing an owned profile and deleting it have different conditions. Admin profiles keep
