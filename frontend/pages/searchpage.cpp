@@ -242,6 +242,7 @@ void SearchPage::showResults(const QList<SearchUser> &users) {
     }
 
     noResultsWidget->hide();
+    // Use the filtered result count for both the number and its singular or plural label.
     resultsCountLabel->setText(
         QString::number(users.size()) +
         (users.size() == 1 ? " user found" : " users found"));
