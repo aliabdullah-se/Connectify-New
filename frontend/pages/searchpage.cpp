@@ -215,6 +215,8 @@ void SearchPage::onSearchChanged(const QString &query) {
             u.email.toLower().contains(q) ||
             u.bio.toLower().contains(q))
         {
+            // Append once per user regardless of how many fields matched, preserving the
+            // directory order.
             filtered.append(u);
         }
     }
