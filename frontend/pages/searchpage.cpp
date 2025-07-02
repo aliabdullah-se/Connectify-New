@@ -197,6 +197,8 @@ void SearchPage::clearResults() {
 void SearchPage::onSearchChanged(const QString &query) {
     QString q = query.trimmed().toLower();
 
+    // A whitespace-only query restores all users without asking the caller to reload the
+    // directory.
     if (q.isEmpty()) {
         searchQueryLabel->setText("Showing all users");
         showResults(m_allUsers);
