@@ -180,6 +180,8 @@ void SearchPage::addUser(int userID, const QString &name,
 //  CLEAR RESULTS
 // ═══════════════════════════════════════════════════════
 void SearchPage::clearResults() {
+    // Clear the backing list as well as the rows on a full reset. Filtering alone only changes
+    // visible results.
     m_allUsers.clear();
     QLayoutItem *item;
     while ((item = resultsLayout->takeAt(0)) != nullptr) {
