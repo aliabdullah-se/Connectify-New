@@ -1735,6 +1735,8 @@ void MainWindow::showAdminDashboard() {
         return QString::number(uid);
     };
 
+    // Collect reporters under the reported account so several reports produce one row with a
+    // count and a list of names.
     std::map<int, std::vector<int>> reportsByVictim;
     for (const auto& r : modSystem.reports)
         reportsByVictim[r.reportedID].push_back(r.reporterID);
