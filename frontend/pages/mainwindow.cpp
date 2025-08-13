@@ -1732,6 +1732,8 @@ void MainWindow::showAdminDashboard() {
         for (int i = 0; i < userCount; i++)
             if (users[i]->userID == uid)
                 return QString::fromStdString(users[i]->userName);
+        // Keep the numeric ID visible if a report refers to an account that the current
+        // registry cannot resolve.
         return QString::number(uid);
     };
 
