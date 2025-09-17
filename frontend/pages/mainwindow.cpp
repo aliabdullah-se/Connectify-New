@@ -1716,6 +1716,8 @@ void MainWindow::showMessages() {
         );
     }
 
+    // The previous row widgets were cleared. Restore selection by conversation ID once both
+    // groups and friends are present.
     messagePage->syncListSelectionWithOpenChat();
     stack->setCurrentIndex(5);
 }
