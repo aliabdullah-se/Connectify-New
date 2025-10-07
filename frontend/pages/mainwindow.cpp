@@ -1689,6 +1689,8 @@ void MainWindow::showMessages() {
         return t.size() > 45 ? t.left(42) + QStringLiteral("…") : t;
     };
 
+    // The group registry is shared by all accounts. Select only groups containing the current
+    // user before building previews.
     for (int gi = 0; gi < groupSystem.groupCount; gi++) {
         Group* g = groupSystem.groups[gi];
         bool imIn = false;
