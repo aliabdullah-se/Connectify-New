@@ -1669,6 +1669,8 @@ void MainWindow::showMessages() {
             if (m->receiverID < 0) continue;
             if ((m->senderID == me->userID && m->receiverID == otherUserId) ||
                 (m->senderID == otherUserId && m->receiverID == me->userID)) {
+                // A strict comparison keeps the first message encountered when several
+                // messages have the same timestamp.
                 if (!last || m->timestamp > last->timestamp) last = m;
             }
         }
