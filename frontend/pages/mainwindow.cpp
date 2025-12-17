@@ -1666,6 +1666,8 @@ void MainWindow::showMessages() {
         Message* last = nullptr;
         for (int mi = 0; mi < msgSystem.msgCount; mi++) {
             Message* m = msgSystem.msg[mi];
+            // A negative recipient identifies group traffic. Exclude it before checking both
+            // directions of the direct conversation.
             if (m->receiverID < 0) continue;
             if ((m->senderID == me->userID && m->receiverID == otherUserId) ||
                 (m->senderID == otherUserId && m->receiverID == me->userID)) {
