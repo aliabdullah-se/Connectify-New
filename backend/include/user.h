@@ -336,6 +336,8 @@ public:
     int countUnseen(int userID) const
     {
         int cnt = 0;
+        // Notifications share a single array. Count a row only when both its recipient and its
+        // unread flag match.
         for (int i = 0; i < notifCount; i++)
             if (notifications[i]->targetUserID == userID && !notifications[i]->seen)
                 cnt++;
