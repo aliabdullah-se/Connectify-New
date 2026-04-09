@@ -77,6 +77,8 @@ public:
 
     void addComment(string c)
     {
+        // Once all 50 slots are in use, additional text is discarded without advancing the
+        // count.
         if (commentCount < 50)
             comments[commentCount++] = c;
     }
