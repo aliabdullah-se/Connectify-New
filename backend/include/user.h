@@ -49,6 +49,8 @@ public:
     Post(const Post &other) = delete;
     Post &operator=(const Post &other) = delete;
 
+    // The return value is the user's new like state. A false result means an existing like was
+    // removed.
     bool toggleLike(int userID)
     {
         for (auto it = likedBy.begin(); it != likedBy.end(); ++it)
