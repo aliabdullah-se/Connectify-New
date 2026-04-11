@@ -61,6 +61,8 @@ void MessageSystem::viewInbox(User* u) {
     if (u == nullptr) return;
     cout << "===== Inbox for " << u->userName << " =====" << endl;
     bool found = false;
+    // A positive user ID matches only direct deliveries. Group traffic uses negative receiver
+    // IDs.
     for (int i = 0; i < msgCount; i++) {
         if (msg[i]->receiverID == u->userID) {
             cout << "From ID " << msg[i]->senderID << ": " << msg[i]->text << endl;
