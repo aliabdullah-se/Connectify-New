@@ -36,6 +36,8 @@ bool MessageSystem::sendMessage(User* from, User* to, string text) {
 bool MessageSystem::sendGroupMessage(User* from, int groupID, const string& text) {
     if (!from || text.empty()) return false;
     Group* g = groupSystem.findGroup(groupID);
+    // Group delivery checks membership in the target group, independently of direct-message
+    // friendships.
     if (!g || !GroupSystem::isMember(g, from->userID)) return false;
     resize();
     // Store a negative recipient ID to distinguish group conversations in shared message storage.
