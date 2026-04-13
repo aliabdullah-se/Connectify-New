@@ -17,6 +17,8 @@ bool MessageSystem::sendMessage(User* from, User* to, string text) {
 
     // check connection friends only
     bool connected = false;
+    // Friendship is checked by pointer identity here. A separate User object with the same ID
+    // would fail this test.
     for (int i = 0; i < from->friendCount; i++) {
         if (from->friends[i] == to) {
             connected = true;
