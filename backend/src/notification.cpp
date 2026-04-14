@@ -86,6 +86,8 @@ static string notif_encode(const string& s) {
 static string notif_decode(const string& s) {
     string out;
     for (int i = 0; i < (int)s.size(); i++) {
+        // Consume a second character only for a known escape. An unknown sequence must survive
+        // both loop iterations.
         if (s[i] == '\\' && i + 1 < (int)s.size()) {
             char next = s[i + 1];
             if (next == 'p') { out += '|';  i++; }
