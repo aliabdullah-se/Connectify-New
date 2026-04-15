@@ -74,6 +74,8 @@ void NotificationSystem::showNotifications(int userID, string userName) {
 
 static string notif_encode(const string& s) {
     string out;
+    // Escape pipes and line breaks so each message stays inside one field on one physical
+    // line.
     for (char c : s) {
         if (c == '|')  out += "\\p";
         else if (c == '\n') out += "\\n";
