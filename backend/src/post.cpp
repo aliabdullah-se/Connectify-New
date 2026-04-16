@@ -99,6 +99,8 @@ void User::showNewsFeed()
                 Post *ptemp = feed[i];
                 feed[i] = feed[j];
                 feed[j] = ptemp;
+                // Mirror the post swap in the owner array so the displayed author travels with
+                // the timestamp and content.
                 User *utemp = owner[i];
                 owner[i] = owner[j];
                 owner[j] = utemp;
