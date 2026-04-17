@@ -66,6 +66,8 @@ void User::showNewsFeed()
         return;
     }
 
+    // These arrays borrow pointers from the users. Sorting them changes the presentation order
+    // without moving the posts.
     Post **feed = new Post *[total];
     User **owner = new User *[total];
 
