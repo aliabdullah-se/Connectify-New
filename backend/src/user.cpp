@@ -494,6 +494,8 @@ void GroupSystem::removeUserFromAllGroups(int userID) {
 
 void saveData() {
     QJsonObject root;
+    // A deletion can leave gaps in the ID sequence. Saving the counters avoids deriving a new
+    // ID from the record count.
     root["nextID"] = nextID;
     root["nextGroupID"] = nextGroupID;
     root["userCount"] = userCount;
