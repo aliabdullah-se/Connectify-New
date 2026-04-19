@@ -483,6 +483,8 @@ void GroupSystem::removeUserFromAllGroups(int userID) {
             const int gid = g->groupID;
             msgSystem.removeMessagesForGroup(gid);
             delete g;
+            // The next group slides into slot i. Recheck that slot before advancing so
+            // consecutive empty groups are handled.
             for (int j = i; j < groupCount - 1; j++)
                 groups[j] = groups[j + 1];
             groupCount--;
