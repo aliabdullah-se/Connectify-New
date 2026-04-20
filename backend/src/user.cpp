@@ -443,6 +443,8 @@ bool ModerationSystem::hasPendingAppeal(int userID) const {
 
 void ModerationSystem::addAppeal(int userID, const string& msg) {
     if (msg.empty()) return;
+    // The first pending text stays on file until the appeal is removed, even if another
+    // submission has different text.
     if (hasPendingAppeal(userID)) return;
     BanAppeal a;
     a.userID = userID;
