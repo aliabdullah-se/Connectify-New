@@ -419,6 +419,8 @@ void ModerationSystem::clearReportsAgainst(int reportedUserID) {
     // New: write-pointer loop — copy only reports we want to KEEP
     int write = 0;
     for (int i = 0; i < (int)reports.size(); i++) {
+        // Retain reports filed by this user against others. Only the reported account controls
+        // which entries are cleared.
         if (reports[i].reportedID != reportedUserID) {
             reports[write] = reports[i]; // keep this report
             write++;
