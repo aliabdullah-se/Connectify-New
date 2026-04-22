@@ -396,6 +396,7 @@ int getFirstAdminUserID() {
 }
 
 bool ModerationSystem::alreadyReportedPair(int reporterID, int reportedID) const {
+    // The pair is ordered. A report from A about B does not consume B's ability to report A.
     for (const auto& r : reports)
         if (r.reporterID == reporterID && r.reportedID == reportedID) return true;
     return false;
