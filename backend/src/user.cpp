@@ -370,6 +370,8 @@ bool GroupSystem::addMembersToGroup(int groupID, User* actor, const vector<int>&
 bool GroupSystem::removeMember(int groupID, User* actor, int memberUserID) {
     Group* g = findGroup(groupID);
     if (!g || !actor || actor->userID != g->creatorID) return false;
+    // The only actor permitted to remove members is the creator. This guard keeps that actor
+    // in the group.
     if (memberUserID == actor->userID) return false;
 
     // Old: auto it = std::find(v.begin(), v.end(), memberUserID);  (needs <algorithm>)
