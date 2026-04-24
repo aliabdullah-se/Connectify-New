@@ -352,6 +352,8 @@ bool GroupSystem::addMembersToGroup(int groupID, User* actor, const vector<int>&
     if (!g || !actor || !isMember(g, actor->userID)) return false;
 
     bool any = false;
+    // Process invitees independently. One eligible addition is enough for success even if
+    // other entries are skipped.
     for (int fid : friendUserIDs) {
         if (fid == actor->userID) continue;
         if (isMember(g, fid)) continue;
