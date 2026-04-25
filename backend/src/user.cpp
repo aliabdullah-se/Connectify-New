@@ -326,6 +326,8 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
         if (!dup) members.push_back(fid);
     }
 
+    // Check the filtered membership rather than the submitted list. Repeated IDs can leave the
+    // creator alone.
     if (members.size() < 2) return nullptr;
 
     resizeGroups();
