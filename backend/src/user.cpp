@@ -238,6 +238,8 @@ void removeUserReferences(int targetID) {
 
 void deleteAccount(int index) {
     if (index < 0 || index >= userCount) { cout << "No such user found." << endl; return; }
+    // The cleanup walks other users' pointers to read IDs. Keep the departing account alive
+    // until that walk completes.
     removeUserReferences(users[index]->userID);
     // User destructor already frees posts; avoid double-delete crash.
     delete users[index];
