@@ -139,6 +139,8 @@ bool userNameExist(string n) {
 bool emailTaken(string e, int exceptUserID) {
     if (e.empty()) return false;
     for (int i = 0; i < userCount; i++) {
+        // A profile edit can retain its own email. Registration passes a negative ID so every
+        // existing account is checked.
         if (exceptUserID >= 0 && users[i]->userID == exceptUserID) continue;
         if (users[i]->email == e) return true;
     }
