@@ -71,6 +71,8 @@ bool User::sendRequest(User* u) {
 void User::follow(User* to) {
     if (to == nullptr || to == this) return;
 
+    // One successful follow updates both sides. Stop before either append when the
+    // relationship already exists.
     for (int i = 0; i < followingCount; i++)
         if (following[i] == to) return;
 
