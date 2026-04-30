@@ -56,6 +56,8 @@ bool User::sendRequest(User* u) {
     for (int i = 0; i < friendCount; i++)
         if (friends[i] == u) { cout << "Already friends." << endl; return false; }
 
+    // Check both inboxes. An incoming request can be accepted, while an outgoing one is
+    // already waiting for a response.
     for (int i = 0; i < requestCount; i++)
         if (request[i] == u) { cout << "They already sent you a request — accept it instead." << endl; return false; }
 
