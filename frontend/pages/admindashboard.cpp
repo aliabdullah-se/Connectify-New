@@ -150,6 +150,8 @@ void AdminDashboard::applyUserSearchFilter()
     for (int i = 0; i < userTableLayout->count(); ++i) {
         QLayoutItem *item = userTableLayout->itemAt(i);
         QWidget *w = item ? item->widget() : nullptr;
+        // A stretch occupies a layout position without a widget. Only the actual rows carry
+        // searchable data.
         if (!w)
             continue;
         if (q.isEmpty()) {
