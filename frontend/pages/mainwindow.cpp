@@ -1258,6 +1258,8 @@ void MainWindow::onCommentPost(int postID) {
         this, "Add Comment", "Your comment:",
         QLineEdit::Normal, "", &ok
     );
+    // Cancel leaves the post untouched even when the dialog still contains text. Whitespace
+    // alone is also discarded.
     if (!ok || comment.trimmed().isEmpty()) return;
 
     for (int i = 0; i < userCount; i++) {
