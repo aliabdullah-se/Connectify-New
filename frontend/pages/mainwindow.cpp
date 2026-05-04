@@ -1226,7 +1226,8 @@ void MainWindow::onLikePost(int postID) {
             if (users[i]->posts[j]->postID == postID) {
                 bool isLiked = users[i]->posts[j]->toggleLike(users[m_loggedInIndex]->userID);
                 if (isLiked) {
-                    // Do not notify user for their own like.
+                    // The like has already changed the post. This check only suppresses
+                    // notifying the author about their own action.
                     if (users[i]->userID != users[m_loggedInIndex]->userID) {
                         notifSystem.addNotification(
                             users[i]->userID,
