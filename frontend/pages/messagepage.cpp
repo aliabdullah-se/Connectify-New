@@ -466,6 +466,8 @@ void MessagePage::onContactClicked(int userID) {
 //  HELPERS
 // ═══════════════════════════════════════════════════════
 void MessagePage::scrollToBottom() {
+    // Defer scrolling so the layout can account for the new bubble when it computes the
+    // scrollbar maximum.
     QTimer::singleShot(50, this, [this]() {
         messagesScrollArea->verticalScrollBar()->setValue(
             messagesScrollArea->verticalScrollBar()->maximum()
