@@ -438,6 +438,8 @@ void MessagePage::onSendClicked() {
     QString text = messageInput->text().trimmed();
     if (text.isEmpty()) return;
 
+    // Both send paths display a bubble before emitting the request. A visible outgoing bubble
+    // alone does not confirm delivery.
     if (m_chatKind == ChatKind::Group && m_activeGroupId > 0) {
         QString time = QDateTime::currentDateTime().toString("hh:mm AP");
         addMessage(text, time, true);
