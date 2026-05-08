@@ -305,6 +305,8 @@ void MessagePage::addMessage(const QString &text,
     QWidget *rowWidget = new QWidget();
     rowWidget->setLayout(row);
 
+    // The last layout item is the stretch. Insert above it to keep short conversations aligned
+    // at the top.
     messagesLayout->insertWidget(messagesLayout->count() - 1, rowWidget);
     scrollToBottom();
 }
