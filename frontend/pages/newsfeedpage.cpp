@@ -728,6 +728,8 @@ QString NewsFeedPage::makeInitials(const QString &name) {
 QString NewsFeedPage::formatTimeAgo(time_t timestamp) {
     time_t now = time(nullptr);
     double diff = difftime(now, timestamp);
+    // Each label uses whole elapsed units. The display switches at 60 seconds, 60 minutes and
+    // 24 hours.
     if (diff < 60)         return "just now";
     if (diff < 3600)       return QString("%1m ago").arg((int)(diff/60));
     if (diff < 86400)      return QString("%1h ago").arg((int)(diff/3600));
