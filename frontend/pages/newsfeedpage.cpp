@@ -416,6 +416,8 @@ void NewsFeedPage::onPostBtnClicked() {
 //  SELECT IMAGE
 // ═══════════════════════════════════════════════════════
 void NewsFeedPage::onSelectMediaClicked() {
+    // With an attachment selected, the same button clears the selection. A second click opens
+    // the picker again.
     if (!m_selectedImagePath.isEmpty() || !m_selectedVideoPath.isEmpty()) {
         // Clear selected media
         m_selectedImagePath.clear();
