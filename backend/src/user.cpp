@@ -981,6 +981,8 @@ void loadData() {
     }
 
     notifSystem.loadFromFile("notifications.txt");
+    // Check for a default administrator after restoring roles so existing admin accounts are
+    // visible to the check.
     ensureDefaultAdminAccount();
 }
 
