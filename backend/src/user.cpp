@@ -895,6 +895,8 @@ void loadData() {
         QJsonObject pObj = postsArr[i].toObject();
         int ownerID = pObj["ownerID"].toInt();
         User* owner = findUser(ownerID);
+        // Skip an orphaned post before allocating it because there is no owner to hold its
+        // pointer.
         if (!owner)
             continue;
 
