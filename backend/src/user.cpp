@@ -874,6 +874,7 @@ void loadData() {
             } else {
                 users[i] = new NormalUser(uid, uname, upass);
             }
+            // Accounts from snapshots without a ban flag start unbanned.
             users[i]->isBanned = uObj["isBanned"].toBool(false);
             users[i]->birthDate = uObj["birthDate"].toString().toStdString();
             users[i]->githubUsername = uObj["githubUsername"].toString().toStdString();
