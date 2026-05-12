@@ -816,6 +816,8 @@ void loadData() {
         g->name = go["name"].toString().toStdString();
         g->iconPath = go["iconPath"].toString().toStdString();
         g->creatorID = go["creatorID"].toInt();
+        // Group members are stored as IDs, so groups can be loaded before the corresponding
+        // accounts exist.
         QJsonArray memb = go["memberIDs"].toArray();
         for (int j = 0; j < memb.size(); j++)
             g->memberIDs.push_back(memb[j].toInt());
