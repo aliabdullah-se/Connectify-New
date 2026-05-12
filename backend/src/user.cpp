@@ -912,6 +912,8 @@ void loadData() {
         }
 
         QJsonArray commentsArr = pObj["comments"].toArray();
+        // The saved list must fit in 50 slots. The loop caps writes while the recorded count
+        // retains the full length.
         p->commentCount = commentsArr.size();
         for (int j = 0; j < p->commentCount && j < 50; j++) {
             p->comments[j] = commentsArr[j].toString().toStdString();
