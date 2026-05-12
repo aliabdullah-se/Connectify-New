@@ -882,6 +882,8 @@ void loadData() {
         }
     }
 
+    // All accounts now exist, including those referenced by records that appeared earlier in
+    // the file.
     auto findUser = [&](int id) -> User* {
         for (int i = 0; i < userCount; i++) {
             if (users[i]->userID == id)
