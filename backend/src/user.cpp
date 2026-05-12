@@ -903,6 +903,8 @@ void loadData() {
         p->content = pObj["content"].toString().toStdString();
         p->imagePath = pObj["imagePath"].toString().toStdString();
         p->videoPath = pObj["videoPath"].toString().toStdString();
+        // Read through a wide integer to preserve timestamps that exceed a signed 32-bit
+        // value.
         p->timestamp = (time_t)pObj["timestamp"].toVariant().toLongLong();
         p->likeCount = pObj["likeCount"].toInt();
 
