@@ -976,6 +976,8 @@ void loadData() {
         string text = mObj["text"].toString().toStdString();
         time_t ts = (time_t)mObj["timestamp"].toVariant().toLongLong();
 
+        // This restore path appends to the message store. Repeated loads require an empty
+        // store to avoid duplicates.
         msgSystem.resize();
         msgSystem.msg[msgSystem.msgCount++] = new Message(s, r, text, ts);
     }
