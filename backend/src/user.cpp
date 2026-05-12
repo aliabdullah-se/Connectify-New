@@ -869,6 +869,8 @@ void loadData() {
             string upass = uObj["password"].toString().toStdString();
             string urole = uObj["role"].toString().toStdString();
 
+            // Only these two spellings select the admin subclass. Other role strings follow
+            // the normal-user branch.
             if (urole == "admin" || urole == "Admin") {
                 users[i] = new Admin(uid, uname, upass);
             } else {
