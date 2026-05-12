@@ -820,6 +820,8 @@ void loadData() {
         for (int j = 0; j < memb.size(); j++)
             g->memberIDs.push_back(memb[j].toInt());
 
+        // Each append copies the existing pointer table. Restoring many groups takes quadratic
+        // pointer-copy work.
         Group** tempG = new Group*[groupSystem.groupCount + 1];
         for (int k = 0; k < groupSystem.groupCount; k++)
             tempG[k] = groupSystem.groups[k];
