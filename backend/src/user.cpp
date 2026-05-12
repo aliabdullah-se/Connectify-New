@@ -921,6 +921,8 @@ void loadData() {
         for (int k = 0; k < owner->postCount; k++)
             tempP[k] = owner->posts[k];
         tempP[owner->postCount] = p;
+        // The replacement table already refers to the original posts. Only the old array of
+        // pointers can be released here.
         delete[] owner->posts;
         owner->posts = tempP;
         owner->postCount++;
