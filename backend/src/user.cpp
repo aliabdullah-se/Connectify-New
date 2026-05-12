@@ -859,6 +859,8 @@ void loadData() {
     }
 
     QJsonArray usersArr = root["users"].toArray();
+    // The array length determines the allocation even when the separately saved userCount
+    // disagrees.
     userCount = usersArr.size();
     if (userCount > 0) {
         users = new User*[userCount];
