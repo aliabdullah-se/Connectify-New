@@ -957,6 +957,8 @@ void loadData() {
             u1->follower[u1->followerCount++] = u2;
         }
     }
+    // A following entry is restored directly without calling follow actions that could
+    // generate new notifications.
     QJsonArray followingArr = rel["following"].toArray();
     for (int i = 0; i < followingArr.size(); i++) {
         QJsonArray edge = followingArr[i].toArray();
