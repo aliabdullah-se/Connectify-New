@@ -932,6 +932,8 @@ void loadData() {
         QJsonArray edge = friendsArr[i].toArray();
         User* u1 = findUser(edge[0].toInt());
         User* u2 = findUser(edge[1].toInt());
+        // A relationship needs two live endpoints. Dropping an unresolved pair leaves both
+        // users' lists unchanged.
         if (u1 && u2) {
             u1->resize(u1->friends, u1->friendCount);
             u1->friends[u1->friendCount++] = u2;
