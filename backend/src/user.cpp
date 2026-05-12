@@ -792,6 +792,8 @@ void loadData() {
 
     QJsonObject root = doc.object();
 
+    // Reloading replaces the user objects. Any caller retaining a User pointer must look it up
+    // again after this step.
     if (users != nullptr) {
         for (int i = 0; i < userCount; i++)
             delete users[i];
