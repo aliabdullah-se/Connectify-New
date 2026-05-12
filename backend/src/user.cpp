@@ -832,6 +832,8 @@ void loadData() {
     for (int gi = 0; gi < groupSystem.groupCount; gi++)
         if (groupSystem.groups[gi]->groupID > maxGroupId)
             maxGroupId = groupSystem.groups[gi]->groupID;
+    // Repair stale counters while preserving a larger saved value that may include IDs of
+    // deleted groups.
     if (nextGroupID <= maxGroupId)
         nextGroupID = maxGroupId + 1;
 
