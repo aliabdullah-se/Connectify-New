@@ -835,6 +835,8 @@ void loadData() {
     if (nextGroupID <= maxGroupId)
         nextGroupID = maxGroupId + 1;
 
+    // Replace the moderation queues on reload so an existing report cannot accumulate another
+    // copy with each read.
     modSystem.reports.clear();
     modSystem.pendingAppeals.clear();
     QJsonArray repArr = root["userReports"].toArray();
