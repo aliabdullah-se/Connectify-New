@@ -399,6 +399,8 @@ void NewsFeedPage::setNotifBadge(int count) {
 // ═══════════════════════════════════════════════════════
 void NewsFeedPage::onPostBtnClicked() {
     QString content = postInput->toPlainText().trimmed();
+    // An attachment can stand on its own. Reject the draft only when text, image and video are
+    // all absent.
     if (content.isEmpty() && m_selectedImagePath.isEmpty() && m_selectedVideoPath.isEmpty()) return;
 
     emit createPostClicked(content, m_selectedImagePath, m_selectedVideoPath);
