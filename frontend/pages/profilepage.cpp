@@ -100,6 +100,8 @@ void ProfilePage::loadProfile(int    userID,
     backBtn->setVisible(true);
     editBtn->setVisible(isOwn);
     editBtn->setText("✏️  Edit Profile");
+    // Editing an owned profile and deleting it have different conditions. Admin profiles keep
+    // the delete action hidden.
     if (deleteAccountBtn) {
         // Never allow deleting admin from UI.
         deleteAccountBtn->setVisible(isOwn && !isAdminProfile);
