@@ -67,6 +67,8 @@ void ProfilePage::loadProfile(int    userID,
 
     nameLabel->setText(name);
     handleLabel->setText("@" + handle);
+    // Refresh visibility as well as text because this header is reused when switching between
+    // profiles.
     if (headerEmailLabel) {
         headerEmailLabel->setText(email.isEmpty() ? QString()
                                                   : QStringLiteral("✉️  %1").arg(email));
