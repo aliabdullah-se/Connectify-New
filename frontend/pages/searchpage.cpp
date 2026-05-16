@@ -245,6 +245,8 @@ void SearchPage::showResults(const QList<SearchUser> &users) {
         (users.size() == 1 ? " user found" : " users found"));
 
     for (auto &u : users) {
+        // Each search creates fresh row widgets. Forward their signals here so both actions
+        // survive a change of query.
         SearchResultRow *row = new SearchResultRow(u);
         connect(row, &SearchResultRow::viewProfileClicked,
                 this, &SearchPage::viewProfileClicked);
