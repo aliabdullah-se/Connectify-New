@@ -231,6 +231,8 @@ void SearchPage::showResults(const QList<SearchUser> &users) {
         delete item->widget();
         delete item;
     }
+    // Clearing removes the old spacer too. Recreate it before the empty-result return so later
+    // rows can be inserted above it.
     resultsLayout->addStretch();
 
     if (users.isEmpty()) {
