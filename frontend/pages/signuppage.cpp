@@ -201,6 +201,8 @@ void SignupPage::clearFields() {
     emailInput->clear();
     passwordInput->clear();
     confirmPasswordInput->clear();
+    // The form can be reused. Turn off the previous user's visibility choice before another
+    // password is entered.
     showPasswordCheck->setChecked(false);
     clearError();
 }
