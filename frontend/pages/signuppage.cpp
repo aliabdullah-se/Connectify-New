@@ -151,6 +151,8 @@ void SignupPage::setupUI() {
         QString fullName = fullNameInput->text().trimmed();
         QString username = usernameInput->text().trimmed();
         QString email    = emailInput->text().trimmed();
+        // Preserve leading and trailing spaces in both password fields so confirmation
+        // compares exactly what was typed.
         QString password = passwordInput->text();
         QString confirm  = confirmPasswordInput->text();
 
