@@ -704,6 +704,8 @@ void saveData() {
             edge.append(users[i]->follower[j]->userID);
             folArr.append(edge);
         }
+        // Following and follower lists are serialized separately, so restoring one list cannot
+        // reconstruct a missing inverse entry.
         for (int j = 0; j < users[i]->followingCount; j++) {
             QJsonArray edge;
             edge.append(u1);
