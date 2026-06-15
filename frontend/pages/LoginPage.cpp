@@ -119,6 +119,8 @@ void LoginPage::onLoginClicked() {
         errorLabel_->setText("Please fill all fields!");
         return;
     }
+    // A complete form is enough to emit the request. The connected login handler decides
+    // whether the credentials match.
     emit loginClicked(username, password);
 }
 
