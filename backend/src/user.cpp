@@ -644,6 +644,8 @@ void saveData() {
         uObj["birthDate"] = QString::fromStdString(users[i]->birthDate);
         uObj["githubUsername"] = QString::fromStdString(users[i]->githubUsername);
         uObj["email"] = QString::fromStdString(users[i]->email);
+        // Only the profile image path travels with the account. Moving data.json alone can
+        // leave the image unavailable.
         uObj["profileImagePath"] = QString::fromStdString(users[i]->profileImagePath);
         usersArr.append(uObj);
     }
