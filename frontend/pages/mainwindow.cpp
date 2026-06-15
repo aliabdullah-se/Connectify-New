@@ -868,6 +868,8 @@ void MainWindow::connectSignals() {
         }
     });
     connect(adminPage, &AdminDashboard::moderationIgnoreReports, this, [this](int reportedUserID) {
+        // Dismissing reports clears the queue for this target without changing the account's
+        // ban status.
         modSystem.clearReportsAgainst(reportedUserID);
         saveData();
         showAdminDashboard();
