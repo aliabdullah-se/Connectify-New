@@ -660,6 +660,8 @@ void saveData() {
             pObj["imagePath"] = QString::fromStdString(p->imagePath);
             pObj["videoPath"] = QString::fromStdString(p->videoPath);
             pObj["timestamp"] = (qint64)p->timestamp;
+            // The count and the individual liker IDs are persisted independently. Writers need
+            // to keep them in sync.
             pObj["likeCount"] = p->likeCount;
 
             QJsonArray likedByArr;
