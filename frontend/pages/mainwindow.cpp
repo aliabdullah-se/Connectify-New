@@ -478,6 +478,8 @@ void MainWindow::connectSignals() {
             std::string snippet = utf8msg;
             if (snippet.size() > 48) snippet = snippet.substr(0, 45) + "...";
             const std::string prefix = me->userName + " in group \"" + g->name + "\": ";
+            // The notification loop includes the sender whenever their ID appears in the
+            // membership list.
             for (int uid : g->memberIDs)
                 notifSystem.addNotification(uid, prefix + snippet);
         }
