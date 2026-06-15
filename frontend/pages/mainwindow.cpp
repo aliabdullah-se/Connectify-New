@@ -856,6 +856,8 @@ void MainWindow::connectSignals() {
                     QMessageBox::Yes | QMessageBox::No,
                     QMessageBox::No) != QMessageBox::Yes)
                 return;
+            // A ban from the reports screen also resolves the outstanding reports against this
+            // account.
             users[i]->isBanned = true;
             modSystem.clearReportsAgainst(reportedUserID);
             notifSystem.addNotification(
