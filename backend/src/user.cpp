@@ -773,6 +773,8 @@ void saveData() {
         file.close();
     }
 
+    // Notifications have an independent write path that can run even when opening data.json
+    // fails.
     notifSystem.saveToFile("notifications.txt");
 }
 
