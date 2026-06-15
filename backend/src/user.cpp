@@ -767,6 +767,8 @@ void saveData() {
     root["banAppeals"] = appArr;
 
     QJsonDocument doc(root);
+    // This relative path follows the process working directory, which can differ between IDE
+    // and desktop launches.
     QFile file("data.json");
     if (file.open(QIODevice::WriteOnly)) {
         file.write(doc.toJson());
