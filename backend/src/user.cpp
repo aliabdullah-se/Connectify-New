@@ -567,6 +567,8 @@ bool ModerationSystem::hasPendingAppeal(int userID) const {
 }
 
 void ModerationSystem::addAppeal(int userID, const string& msg) {
+    // The empty check accepts whitespace alone, so callers that require visible text need to
+    // trim it first.
     if (msg.empty())
         return;
     // The first pending text stays on file until the appeal is removed, even if another
