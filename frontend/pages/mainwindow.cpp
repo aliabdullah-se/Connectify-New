@@ -476,6 +476,8 @@ void MainWindow::connectSignals() {
         Group* g = groupSystem.findGroup(groupID);
         if (g) {
             std::string snippet = utf8msg;
+            // The preview limit counts bytes. Cutting at byte 45 can split a multibyte
+            // character.
             if (snippet.size() > 48) snippet = snippet.substr(0, 45) + "...";
             const std::string prefix = me->userName + " in group \"" + g->name + "\": ";
             // The notification loop includes the sender whenever their ID appears in the
