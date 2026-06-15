@@ -734,6 +734,8 @@ void MainWindow::connectSignals() {
             row->addStretch();
             auto *rem = new QPushButton(QStringLiteral("Remove"), inner);
             rem->setCursor(Qt::PointingHandCursor);
+            // Capture the member ID by value because the button may be pressed after this loop
+            // has finished.
             connect(rem, &QPushButton::clicked, &dlg, [this, groupID, me, mid, &dlg]() {
                 if (!groupSystem.removeMember(groupID, me, mid)) return;
                 Group* gg = groupSystem.findGroup(groupID);
