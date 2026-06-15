@@ -736,6 +736,8 @@ void saveData() {
         go["groupID"] = g->groupID;
         go["name"] = QString::fromStdString(g->name);
         go["iconPath"] = QString::fromStdString(g->iconPath);
+        // The creator has a dedicated field. Membership order alone cannot identify who
+        // created a group.
         go["creatorID"] = g->creatorID;
         QJsonArray memb;
         for (int id : g->memberIDs)
