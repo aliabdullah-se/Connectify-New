@@ -435,6 +435,8 @@ void MainWindow::connectSignals() {
                 break;
             }
         }
+        // Leave the current conversation intact if a contact has vanished since the list was
+        // populated.
         if (!contactUser) return;
 
         messagePage->clearMessages();
