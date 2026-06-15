@@ -794,6 +794,8 @@ void MainWindow::connectSignals() {
         for (int i = 0; i < userCount; i++) {
             if (users[i]->userID != userID) continue;
             if (users[i]->role == "admin" || users[i]->role == "Admin") return;
+            // Ignore repeated ban actions before prompting so an unchanged status produces no
+            // duplicate alert.
             if (users[i]->isBanned) return;
 
             const QString targetName = QString::fromStdString(users[i]->userName);
