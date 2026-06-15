@@ -469,6 +469,8 @@ void MainWindow::connectSignals() {
             this, [this](int groupID, const QString &text) {
         if (m_loggedInIndex == -1) return;
         User* me = users[m_loggedInIndex];
+        // Measure the encoded bytes when creating the backend string because a single
+        // character can occupy several UTF-8 bytes.
         const QByteArray utf8 = text.toUtf8();
         const std::string utf8msg(utf8.constData(), static_cast<size_t>(utf8.size()));
         if (!msgSystem.sendGroupMessage(me, groupID, utf8msg))
