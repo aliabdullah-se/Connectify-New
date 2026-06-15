@@ -878,6 +878,7 @@ void MainWindow::connectSignals() {
             if (users[i]->userID != userID) continue;
             if (users[i]->role == "admin" || users[i]->role == "Admin") return;
             users[i]->isBanned = false;
+            // An accepted appeal leaves the pending queue before the dashboard is refreshed.
             modSystem.removeAppealsFor(userID);
             notifSystem.addNotification(
                 userID,
