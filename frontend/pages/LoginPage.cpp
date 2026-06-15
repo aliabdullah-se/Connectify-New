@@ -103,6 +103,8 @@ LoginPage::LoginPage(QWidget* parent) : QWidget(parent) {
     connect(loginBtn_,     &QPushButton::clicked,     this, &LoginPage::onLoginClicked);
     connect(signupBtn_,    &QPushButton::clicked,     this, &LoginPage::signupLinkClicked);
     connect(passwordEdit_, &QLineEdit::returnPressed, this, &LoginPage::onLoginClicked);
+    // Toggling the echo mode changes only the display, preserving the password the user has
+    // already entered.
     connect(showPasswordCheck_, &QCheckBox::toggled, this, [this](bool checked) {
         passwordEdit_->setEchoMode(checked ? QLineEdit::Normal : QLineEdit::Password);
     });
