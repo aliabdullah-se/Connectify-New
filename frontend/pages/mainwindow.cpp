@@ -588,6 +588,8 @@ void MainWindow::connectSignals() {
             );
             return;
         }
+        // Notify the final membership list, excluding the creator who already knows about the
+        // new group.
         for (int uid : g->memberIDs) {
             if (uid == me->userID) continue;
             notifSystem.addNotification(
