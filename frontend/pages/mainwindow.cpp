@@ -744,6 +744,8 @@ void MainWindow::connectSignals() {
                     );
                 }
                 saveData();
+                // Close the old member list after a successful removal to retire buttons bound
+                // to its previous contents.
                 dlg.accept();
                 showMessages();
             });
