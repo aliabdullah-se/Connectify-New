@@ -369,6 +369,8 @@ void MainWindow::connectSignals() {
 
     // ── SearchPage (Arslan) ──
     connect(searchPage, &SearchPage::viewProfileClicked, this, [this](int userID) {
+        // Track the profile being viewed separately from the signed-in account that performs
+        // actions on it.
         m_viewedUserID = userID;
         showProfile();
     });
