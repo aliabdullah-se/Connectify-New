@@ -413,6 +413,8 @@ void MainWindow::connectSignals() {
 
             for (int i = 0; i < msgSystem.msgCount; i++) {
                 Message* m = msgSystem.msg[i];
+                // Group history shares the message store with direct chats. Match the signed
+                // destination regardless of sender.
                 if (m->receiverID != -groupID) continue;
                 const bool isSentByMe = (m->senderID == me->userID);
                 QString timeStr;
