@@ -923,6 +923,8 @@ void MainWindow::connectSignals() {
                 User* u = nullptr;
                 for (int j = 0; j < userCount; j++)
                     if (users[j]->userID == mid) { u = users[j]; break; }
+                // Fall back to the numeric ID when a saved membership no longer resolves to a
+                // live account.
                 memberNames.append(
                     u ? QString::fromStdString(u->userName) : QString::number(mid)
                 );
