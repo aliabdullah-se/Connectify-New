@@ -570,6 +570,8 @@ void MainWindow::connectSignals() {
             return;
         }
         std::vector<int> selected;
+        // Each checkbox is paired with an account ID so selection survives duplicate display
+        // names.
         for (const auto& pr : boxes) {
             if (pr.first->isChecked())
                 selected.push_back(pr.second);
