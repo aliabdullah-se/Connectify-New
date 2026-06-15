@@ -361,6 +361,8 @@ void MainWindow::connectSignals() {
         showNewsFeed();
     });
     connect(profilePage, &ProfilePage::createPostClicked, this, &MainWindow::showNewsFeed);
+    // The profile action has two listeners. This one handles navigation after the registered
+    // post handler runs.
     connect(profilePage, &ProfilePage::createPostClicked, this, [this]() {
         showNewsFeed();
     });
