@@ -692,6 +692,8 @@ void saveData() {
             edge.append(users[i]->friends[j]->userID);
             friendsArr.append(edge);
         }
+        // The request list owner occupies the first slot and the requesting account occupies
+        // the second.
         for (int j = 0; j < users[i]->requestCount; j++) {
             QJsonArray edge;
             edge.append(u1);
