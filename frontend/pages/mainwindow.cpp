@@ -709,6 +709,8 @@ void MainWindow::connectSignals() {
         if (m_loggedInIndex == -1) return;
         User* me = users[m_loggedInIndex];
         Group* g = groupSystem.findGroup(groupID);
+        // Removing members is reserved for the creator, even though other group members can
+        // open the conversation.
         if (!g || me->userID != g->creatorID) return;
 
         QDialog dlg(this);
