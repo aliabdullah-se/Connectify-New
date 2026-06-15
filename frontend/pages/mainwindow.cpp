@@ -723,6 +723,8 @@ void MainWindow::connectSignals() {
         auto *innerLay = new QVBoxLayout(inner);
 
         for (int mid : g->memberIDs) {
+            // Exclude the creator from the removal controls so this dialog cannot remove its
+            // own operator.
             if (mid == me->userID) continue;
             User* mu = nullptr;
             for (int i = 0; i < userCount; i++)
