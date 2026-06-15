@@ -638,6 +638,8 @@ void saveData() {
         QJsonObject uObj;
         uObj["userID"] = users[i]->userID;
         uObj["userName"] = QString::fromStdString(users[i]->userName);
+        // The JSON contains the password as supplied. Keep saved data out of public examples
+        // and diagnostic attachments.
         uObj["password"] = QString::fromStdString(users[i]->password);
         uObj["role"] = QString::fromStdString(users[i]->role);
         uObj["isBanned"] = users[i]->isBanned;
