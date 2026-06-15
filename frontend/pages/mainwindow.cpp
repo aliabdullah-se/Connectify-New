@@ -916,6 +916,7 @@ void MainWindow::connectSignals() {
             bool member = false;
             for (int id : g->memberIDs)
                 if (id == userID) { member = true; break; }
+            // Resolve member names only for groups that contain the selected user.
             if (!member) continue;
 
             QStringList memberNames;
