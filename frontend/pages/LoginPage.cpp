@@ -129,6 +129,8 @@ void LoginPage::showError(const QString& msg) {
 void LoginPage::clearFields() {
     usernameEdit_->clear();
     passwordEdit_->clear();
+    // Reset visibility between sessions so the next person starts with a masked password
+    // field.
     showPasswordCheck_->setChecked(false);
     errorLabel_->clear();
     errorLabel_->hide();
