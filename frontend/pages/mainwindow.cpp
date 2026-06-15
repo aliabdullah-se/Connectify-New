@@ -610,6 +610,8 @@ void MainWindow::connectSignals() {
             QString(),
             &ok
         );
+        // A cancelled rename and a blank replacement both leave the existing conversation
+        // title intact.
         if (!ok || newName.trimmed().isEmpty()) return;
         if (!groupSystem.setGroupName(groupID, users[m_loggedInIndex], newName.trimmed().toStdString()))
             return;
