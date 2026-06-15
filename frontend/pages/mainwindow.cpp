@@ -378,6 +378,8 @@ void MainWindow::connectSignals() {
         for (int i = 0; i < userCount; i++) {
             if (users[i]->userID != userID) continue;
             User *them = users[i];
+            // A rejected request must stop here before it can generate a misleading
+            // notification for the recipient.
             if (!me->sendRequest(them))
                 return;
             notifSystem.addFriendRequestNotification(
