@@ -648,6 +648,8 @@ void MainWindow::connectSignals() {
         int available = 0;
         for (int fi = 0; fi < me->friendCount; fi++) {
             const int fid = me->friends[fi]->userID;
+            // Only friends outside the group are eligible, so the available count can be zero
+            // even with a populated friend list.
             if (GroupSystem::isMember(g, fid)) continue;
             auto *cb = new QCheckBox(
                 QString::fromStdString(me->friends[fi]->userName),
