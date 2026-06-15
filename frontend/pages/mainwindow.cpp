@@ -386,6 +386,8 @@ void MainWindow::connectSignals() {
                 me->userName + " sent you a friend request."
             );
             saveData();
+            // Rebuild the search results to reflect the newly pending request in the row's
+            // action button.
             showSearch();
             break;
         }
