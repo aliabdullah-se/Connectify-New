@@ -891,6 +891,8 @@ void MainWindow::connectSignals() {
     connect(adminPage, &AdminDashboard::moderationKeepBannedFromAppeal, this, [this](int userID) {
         modSystem.removeAppealsFor(userID);
         for (int i = 0; i < userCount; i++) {
+            // A stale appeal can outlive a ban. Only send the rejection notice if the account
+            // is still banned.
             if (users[i]->userID == userID && users[i]->isBanned) {
                 notifSystem.addNotification(
                     userID,
