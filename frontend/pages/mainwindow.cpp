@@ -447,6 +447,8 @@ void MainWindow::connectSignals() {
 
         for (int i = 0; i < msgSystem.msgCount; i++) {
             Message* m = msgSystem.msg[i];
+            // Match both directions of this exact pair so other conversations involving the
+            // same contact stay private.
             if ((m->senderID == me->userID && m->receiverID == contactUser->userID) ||
                 (m->senderID == contactUser->userID && m->receiverID == me->userID)) {
                 bool isSentByMe = (m->senderID == me->userID);
