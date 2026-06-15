@@ -787,6 +787,8 @@ void loadData() {
     file.close();
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
+    // Reject malformed or non-object documents before releasing any users from the current
+    // session.
     if (!doc.isObject())
         return;
 
