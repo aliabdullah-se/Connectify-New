@@ -522,6 +522,8 @@ bool ModerationSystem::alreadyReportedPair(int reporterID, int reportedID) const
 bool ModerationSystem::addReport(User* reporter, int reportedUserID, const string& reason) {
     if (!reporter || reportedUserID == reporter->userID)
         return false;
+    // Changing the reason cannot create another report while this reporter and target pair is
+    // pending.
     if (alreadyReportedPair(reporter->userID, reportedUserID))
         return false;
 
