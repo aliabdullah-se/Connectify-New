@@ -756,6 +756,7 @@ void saveData() {
     }
     root["userReports"] = repArr;
 
+    // Only appeals still awaiting a decision carry over into the next session.
     QJsonArray appArr;
     for (const auto& a : modSystem.pendingAppeals) {
         QJsonObject o;
