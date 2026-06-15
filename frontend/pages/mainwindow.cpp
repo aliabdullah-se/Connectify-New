@@ -780,6 +780,8 @@ void MainWindow::connectSignals() {
                 );
                 if (reply != QMessageBox::Yes) return;
 
+                // The dashboard supplies an ID while the deletion routine expects the username
+                // resolved from that ID.
                 adminDelete(m_loggedInIndex,
                             users[i]->userName);
                 // Refresh admin page
