@@ -778,6 +778,8 @@ void saveData() {
 
 void loadData() {
     QFile file("data.json");
+    // A missing or unreadable file triggers the same admin bootstrap and skips the remaining
+    // restoration steps.
     if (!file.open(QIODevice::ReadOnly)) {
         ensureDefaultAdminAccount();
         return;
