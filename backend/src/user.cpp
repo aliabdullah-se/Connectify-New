@@ -611,6 +611,8 @@ void GroupSystem::removeUserFromAllGroups(int userID) {
         }
         g->memberIDs.resize(w); // shrink to only kept members
         if (g->memberIDs.empty()) {
+            // Use the group ID for message cleanup while the last member's group object is
+            // still alive.
             const int gid = g->groupID;
             msgSystem.removeMessagesForGroup(gid);
             delete g;
