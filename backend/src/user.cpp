@@ -547,6 +547,8 @@ void ModerationSystem::clearReportsAgainst(int reportedUserID) {
         }
         // else: skip it (effectively removing it)
     }
+    // The write index counts retained records, including those that stayed in their original
+    // slots.
     reports.resize(write); // shrink vector to only kept elements
 }
 
