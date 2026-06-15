@@ -682,6 +682,8 @@ void MainWindow::connectSignals() {
             if (pr.first->isChecked())
                 selected.push_back(pr.second);
         }
+        // Accepting the dialog with every box unchecked requires no membership update or
+        // notification.
         if (selected.empty()) return;
 
         if (!groupSystem.addMembersToGroup(groupID, me, selected)) return;
