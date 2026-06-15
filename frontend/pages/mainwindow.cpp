@@ -400,6 +400,8 @@ void MainWindow::connectSignals() {
         if (contactUserID < 0) {
             const int groupID = -contactUserID;
             Group* g = groupSystem.findGroup(groupID);
+            // Recheck membership when opening the conversation because the contact list can
+            // outlive a membership change.
             if (!g || !GroupSystem::isMember(g, me->userID)) return;
 
             messagePage->clearMessages();
