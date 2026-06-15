@@ -655,6 +655,8 @@ void saveData() {
             Post* p = users[i]->posts[j];
             QJsonObject pObj;
             pObj["postID"] = p->postID;
+            // Flattening posts loses their enclosing user. The owner ID reconnects each post
+            // to that user on load.
             pObj["ownerID"] = users[i]->userID;
             pObj["content"] = QString::fromStdString(p->content);
             pObj["imagePath"] = QString::fromStdString(p->imagePath);
