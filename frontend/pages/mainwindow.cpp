@@ -397,6 +397,8 @@ void MainWindow::connectSignals() {
         if (m_loggedInIndex == -1) return;
         User* me = users[m_loggedInIndex];
 
+        // Negative contact keys encode group conversations. Negate once to recover the ID used
+        // by the group store.
         if (contactUserID < 0) {
             const int groupID = -contactUserID;
             Group* g = groupSystem.findGroup(groupID);
