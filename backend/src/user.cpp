@@ -686,6 +686,8 @@ void saveData() {
 
     for (int i = 0; i < userCount; i++) {
         int u1 = users[i]->userID;
+        // Each entry records one adjacency list membership. A mutual friendship normally
+        // contributes two ordered pairs.
         for (int j = 0; j < users[i]->friendCount; j++) {
             QJsonArray edge;
             edge.append(u1);
