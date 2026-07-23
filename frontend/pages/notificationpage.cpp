@@ -124,6 +124,7 @@ void NotificationPage::clearNotifications()
     for (int i = listLayout->count() - 1; i >= 0; --i)
     {
         QLayoutItem *item = listLayout->itemAt(i);
+        // A stretch occupies a layout slot without a widget and needs to survive the refresh.
         if (!item || !item->widget())
             continue;
 
