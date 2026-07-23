@@ -228,6 +228,8 @@ void MainWindow::connectSignals() {
         // ── Notify the admin ──
         const int cnt     = modSystem.reportCountAgainst(reportedUserID);
         const int adminId = getFirstAdminUserID();
+        // A missing administrator suppresses the alert while leaving the new report eligible
+        // for persistence.
         if (adminId >= 0) {
             std::string line = "[REPORT] " + std::to_string(cnt) + " report(s) against @"
                 + target->userName + ". Latest: @" + me->userName
