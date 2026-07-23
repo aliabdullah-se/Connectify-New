@@ -158,6 +158,8 @@ void NotificationPage::loadNotifications(int userID)
         // epoch.
         if (n->timestamp > 0)
         {
+            // Stored times use seconds since the epoch. Passing the same value to a
+            // millisecond conversion would shift the date.
             QDateTime dt = QDateTime::fromSecsSinceEpoch(n->timestamp);
             timeStr = dt.toString("dd MMM, hh:mm AP");
         }
