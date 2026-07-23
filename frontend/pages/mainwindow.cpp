@@ -336,6 +336,8 @@ void MainWindow::connectSignals() {
 
     me->userName = newName.toStdString();
     me->email = newEmailStd;
+    // Use a fixed year-month-day representation so a change of display locale leaves saved
+    // birthdays readable.
     me->birthDate = birthEdit->date().toString("yyyy-MM-dd").toStdString();
     me->githubUsername = githubEdit->text().trimmed().toStdString();
     me->profileImagePath = selectedPhotoPath.trimmed().toStdString();
