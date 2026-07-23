@@ -120,6 +120,8 @@ SearchResultRow::SearchResultRow(const SearchUser &user, QWidget *parent)
 
     connect(viewBtn, &QPushButton::clicked, this,
         [this]() { emit viewProfileClicked(m_userID); });
+    // Only an actionable row needs a request signal. Profile navigation stays connected for
+    // all relationship states.
     if (!friendBtnDisabled) {
         connect(friendBtn, &QPushButton::clicked, this,
             [this]() { emit addFriendClicked(m_userID); });
