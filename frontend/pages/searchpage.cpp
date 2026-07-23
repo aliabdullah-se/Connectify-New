@@ -207,6 +207,7 @@ void SearchPage::onSearchChanged(const QString &query) {
         return;
     }
 
+    // Keep the original case for the visible query even though matching uses a lowercase copy.
     searchQueryLabel->setText(QString("Showing results for: \"%1\"").arg(query.trimmed()));
 
     // Filter the cached full list each time so shortening the query can restore results.
