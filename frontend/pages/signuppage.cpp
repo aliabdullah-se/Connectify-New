@@ -166,6 +166,8 @@ void SignupPage::setupUI() {
             showError("Username cannot contain spaces.");
             return;
         }
+        // QString measures UTF-16 code units here, so a visible character can contribute more
+        // than one unit.
         if (password.length() < 6) {
             showError("Password must be at least 6 characters.");
             return;
