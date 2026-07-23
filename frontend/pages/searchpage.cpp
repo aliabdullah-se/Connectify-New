@@ -102,6 +102,8 @@ SearchResultRow::SearchResultRow(const SearchUser &user, QWidget *parent)
     QString friendBtnText = "+ Add Friend";
     QString friendBtnObj = "btnAddFriend";
     bool friendBtnDisabled = false;
+    // Friendship takes precedence if a cached result still carries an older pending-request
+    // flag.
     if (user.isFriend) {
         friendBtnText = "✓  Friends";
         friendBtnObj = "btnAlreadyFriend";
