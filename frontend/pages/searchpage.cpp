@@ -184,6 +184,8 @@ void SearchPage::clearResults() {
     // visible results.
     m_allUsers.clear();
     QLayoutItem *item;
+    // Taking an item removes it from the layout and transfers responsibility for deleting it
+    // to this loop.
     while ((item = resultsLayout->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
