@@ -313,6 +313,8 @@ void MainWindow::connectSignals() {
         return;
     }
 
+    // Skip the current account during uniqueness checks so the user can keep an unchanged
+    // name.
     for (int i = 0; i < userCount; ++i) {
         if (i != m_loggedInIndex &&
             QString::fromStdString(users[i]->userName).compare(newName, Qt::CaseInsensitive) == 0) {
