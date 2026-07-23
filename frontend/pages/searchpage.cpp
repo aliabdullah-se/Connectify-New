@@ -270,6 +270,8 @@ void SearchPage::showResults(const QList<SearchUser> &users) {
 //  HELPERS
 // ═══════════════════════════════════════════════════════
 QString SearchPage::makeInitials(const QString &name) {
+    // Skipping empty parts makes the first-character lookup safe for names containing repeated
+    // spaces.
     QStringList parts = name.split(" ", Qt::SkipEmptyParts);
     QString initials;
     for (auto &p : parts) initials += p[0].toUpper();
