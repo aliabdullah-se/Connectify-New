@@ -334,6 +334,8 @@ void MainWindow::connectSignals() {
         }
     }
 
+    // Delay every profile mutation until all fields pass validation to avoid partially
+    // applying a rejected edit.
     me->userName = newName.toStdString();
     me->email = newEmailStd;
     // Use a fixed year-month-day representation so a change of display locale leaves saved
