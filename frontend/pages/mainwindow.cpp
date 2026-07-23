@@ -323,6 +323,8 @@ void MainWindow::connectSignals() {
 
     const QString newEmail = emailEdit->text().trimmed();
     const std::string newEmailStd = newEmail.toStdString();
+    // Clearing the optional address is allowed. Only nonempty replacements need format and
+    // uniqueness checks.
     if (!newEmail.isEmpty()) {
         if (!newEmail.contains(QLatin1Char('@'))) {
             QMessageBox::warning(this, "Email", "Please enter a valid email (must include @).");
