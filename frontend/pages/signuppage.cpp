@@ -162,6 +162,8 @@ void SignupPage::setupUI() {
             showError("Please fill in all fields.");
             return;
         }
+        // Trimming has already removed outer whitespace. This check rejects literal spaces
+        // inside the username.
         if (username.contains(' ')) {
             showError("Username cannot contain spaces.");
             return;
