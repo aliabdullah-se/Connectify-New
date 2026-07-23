@@ -150,6 +150,8 @@ void NotificationPage::loadNotifications(int userID)
     for (int i = notifSystem.getCount() - 1; i >= 0; i--)
     {
         auto *n = notifSystem.getAt(i);
+        // The notification store is shared across accounts. Filter by recipient before
+        // creating any visible row.
         if (n->targetUserID != userID)
             continue;
 
