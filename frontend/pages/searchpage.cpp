@@ -7,6 +7,7 @@
 static QPixmap makeCirclePixmap(const QString &path, int size) {
     QPixmap px(path);
     if (px.isNull() || size <= 0) return QPixmap();
+    // Expanding preserves the image proportions while covering the entire circular crop.
     QPixmap scaled = px.scaled(size, size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
     QPixmap circle(size, size);
     // Start with transparent corners because the elliptical clip prevents the painter from
