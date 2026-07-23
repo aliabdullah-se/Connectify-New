@@ -133,6 +133,8 @@ void NotificationPage::clearNotifications()
         if (w == emptyLabel)
             continue;
 
+        // Detach the row immediately and defer destruction until control returns to the event
+        // loop.
         listLayout->removeWidget(w);
         w->deleteLater();
     }
