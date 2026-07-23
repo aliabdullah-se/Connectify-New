@@ -215,6 +215,8 @@ void MainWindow::connectSignals() {
         QString selectedReason = reasonCombo->currentText();
         QString extraDetails   = detailEdit->toPlainText().trimmed();
         QString fullReason     = selectedReason;
+        // Whitespace-only details leave the category intact without adding a trailing
+        // separator.
         if (!extraDetails.isEmpty())
             fullReason += QStringLiteral(": ") + extraDetails;
 
