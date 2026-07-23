@@ -40,6 +40,8 @@ SearchResultRow::SearchResultRow(const SearchUser &user, QWidget *parent)
     const QString path = user.avatarPath.trimmed();
     if (!path.isEmpty()) {
         QPixmap circle = makeCirclePixmap(path, 46);
+        // A saved path can outlive its image file. Use initials when decoding fails as well as
+        // when the path is empty.
         if (!circle.isNull()) {
             avatar->setText("");
             avatar->setPixmap(circle);
