@@ -9,6 +9,8 @@ static QPixmap makeCirclePixmap(const QString &path, int size) {
     if (px.isNull() || size <= 0) return QPixmap();
     QPixmap scaled = px.scaled(size, size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
     QPixmap circle(size, size);
+    // Start with transparent corners because the elliptical clip prevents the painter from
+    // touching them.
     circle.fill(Qt::transparent);
     QPainter painter(&circle);
     painter.setRenderHint(QPainter::Antialiasing, true);
