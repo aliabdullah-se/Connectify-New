@@ -175,6 +175,8 @@ void SignupPage::setupUI() {
             return;
         }
 
+        // Confirmation is local to the form. Only one password value crosses the signup
+        // signal.
         emit signupClicked(fullName, username, email, password);
     });
 
