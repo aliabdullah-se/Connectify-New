@@ -101,6 +101,8 @@ void MainWindow::connectSignals() {
     connect(feedPage, &NewsFeedPage::goToSearch,        this, &MainWindow::showSearch);
     connect(feedPage, &NewsFeedPage::goToNotifications, this, &MainWindow::showNotifications);
     connect(feedPage, &NewsFeedPage::showOwnPostsClicked, this, [this]() {
+        // Set the view mode before rebuilding the feed so the loader reads the newly selected
+        // filter.
         m_feedViewMode = FeedViewMode::Home;
         loadFeed();
     });
