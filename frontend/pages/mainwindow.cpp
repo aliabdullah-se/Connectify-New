@@ -267,6 +267,8 @@ void MainWindow::connectSignals() {
     // Profile photo
     QLabel *photoLabel = new QLabel(&dlg);
     photoLabel->setWordWrap(true);
+    // Stage photo changes in the dialog so cancelling a selection or rejecting the form
+    // preserves the saved profile.
     QString selectedPhotoPath = QString::fromStdString(me->profileImagePath);
     photoLabel->setText(selectedPhotoPath.isEmpty() ? "No photo selected" : selectedPhotoPath);
 
