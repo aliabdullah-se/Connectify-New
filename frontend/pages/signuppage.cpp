@@ -218,6 +218,8 @@ void SignupPage::showError(const QString &message) {
 }
 
 void SignupPage::clearError() {
+    // Hiding the label after clearing its text lets the layout reclaim the space used by the
+    // previous error.
     errorLabel->clear();
     errorLabel->hide();
 }
