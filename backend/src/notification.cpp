@@ -147,6 +147,8 @@ void NotificationSystem::loadFromFile(const string& filename) {
         if (t1 != string::npos && t2 != string::npos) {
             string kStr = tail.substr(0, t1);
             string rStr = tail.substr(t1 + 1, t2 - t1 - 1);
+            // Two separators alone do not identify the extended format. An unrecognized
+            // kind leaves the entire tail available as a legacy message.
             if (kStr == "0" || kStr == "1") {
                 kind = stoi(kStr);
                 rel  = stoi(rStr);
