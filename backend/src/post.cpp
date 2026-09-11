@@ -27,7 +27,8 @@ bool User::deletePost(int postID)
         if (posts[i]->postID == postID)
         {
             delete posts[i];
-            // Shift the surviving pointers so readers can continue to iterate the active prefix.
+            // Close the gap without reordering the remaining posts. The last
+            // destination is postCount - 2 so its source is still in bounds.
             for (int j = i; j < postCount - 1; j++)
                 posts[j] = posts[j + 1];
             postCount--;
