@@ -102,6 +102,8 @@ void User::acceptRequest(User* u) {
 
     cout << "Request accepted. You are now friends." << endl;
 
+    // Only the pending entry remains to be cleared. rejectRequest removes
+    // that entry without undoing the friendship recorded above.
     rejectRequest(u);  // remove from request list
 }
 
