@@ -63,6 +63,8 @@ void AdminDashboard::addUserRow(int userID, QString name, QString email, QString
         userTableLayout->count() - 1,
         makeUserRow(userID, name, email, avatarPath, role, postCount, isBanned)
         );
+    // A search can already be active when the table is repopulated.
+    // Apply it to the new row before waiting for another keystroke.
     applyUserSearchFilter();
 }
 
