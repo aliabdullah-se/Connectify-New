@@ -1184,6 +1184,8 @@ void MainWindow::onSignupClicked(const QString &fullName,
 //  LOGOUT
 // ═══════════════════════════════════════════════════════
 void MainWindow::onLogout() {
+    // Save while the current account is still selected, then clear the
+    // chat session before another account can reach the shared pages.
     saveData();
     m_loggedInIndex = -1;
     messagePage->resetForNewSession();
