@@ -249,6 +249,8 @@ void MessagePage::resetForNewSession() {
 }
 
 void MessagePage::syncListSelectionWithOpenChat() {
+    // A refreshed contact list contains new widget instances. Match by
+    // user ID so the open conversation survives changes in row order.
     for (auto *item : chatItems)
         item->setActive(item->getUserID() == m_openChatUserID);
 }
