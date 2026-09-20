@@ -381,6 +381,8 @@ void NewsFeedPage::setNotifBadge(int count) {
     if (count <= 0) {
         m_notifBadge->hide();
     } else {
+        // Only the label is capped. Keep the original count available to
+        // distinguish exactly 99 notifications from any larger number.
         QString label = count > 99 ? "99+" : QString::number(count);
         m_notifBadge->setText(label);
         m_notifBadge->show();
