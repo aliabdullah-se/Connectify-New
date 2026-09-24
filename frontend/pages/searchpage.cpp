@@ -208,6 +208,8 @@ void SearchPage::onSearchChanged(const QString &query) {
     // Filter the cached full list each time so shortening the query can restore results.
     QList<SearchUser> filtered;
     for (auto &u : m_allUsers) {
+        // The whole query must match within one field. Two partial matches
+        // split between the name and bio cannot satisfy this test.
         if (u.name.toLower().contains(q) ||
             u.username.toLower().contains(q) ||
             u.email.toLower().contains(q) ||
