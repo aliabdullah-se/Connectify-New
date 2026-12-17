@@ -65,6 +65,7 @@ private:
         Home     // own posts only
     };
 
+    // Page transitions use the stack positions assigned in the constructor.
     QStackedWidget *stack;
 
     // ── Pages ──
