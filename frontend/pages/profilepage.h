@@ -15,6 +15,7 @@ public:
     explicit ProfilePage(QWidget *parent = nullptr);
 
     // ── Call this to load user data (from backend later) ──
+    // MainWindow supplies a snapshot of the selected user's display fields.
     void loadProfile(int    userID,
                      QString name,
                      QString handle,
