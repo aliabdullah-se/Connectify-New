@@ -158,6 +158,7 @@ void NotificationPage::loadNotifications(int userID)
             FriendRequestNotifRow *fr = new FriendRequestNotifRow(msg, timeStr, n->relatedUserID);
             connect(fr, &FriendRequestNotifRow::accepted, this, &NotificationPage::friendRequestAccepted);
             connect(fr, &FriendRequestNotifRow::declined, this, &NotificationPage::friendRequestDeclined);
+            // Keep the row above the trailing stretch when rebuilding the list.
             listLayout->insertWidget(listLayout->count() - 1, fr);
         }
         else
