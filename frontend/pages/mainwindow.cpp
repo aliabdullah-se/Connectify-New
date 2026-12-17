@@ -69,6 +69,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 //  DESTRUCTOR — save data on exit
 // ═══════════════════════════════════════════════════════
 MainWindow::~MainWindow() {
+    // Persist model records while they are still available, then release them.
     saveData();
     freeAllData();
 }
