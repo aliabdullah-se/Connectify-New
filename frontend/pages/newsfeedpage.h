@@ -45,6 +45,7 @@ public:
     void updateLikes(int newCount);
 
 signals:
+    // Use the post ID across layout rebuilds so the action can resolve the same model record.
     void likeClicked(int postID);
     void commentClicked(int postID);
     void deleteClicked(int postID);
