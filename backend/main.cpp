@@ -5,6 +5,7 @@ using namespace std;
 // ==================== GLOBAL ====================
 MessageSystem msgSystem;
 int nextID = 1;
+// A value of -1 represents the console menu before a user signs in.
 int loggedInIndex = -1;
 
 // ==================== HELPER ====================
