@@ -127,6 +127,7 @@ private:
     int      m_currentUserID  = -1;
     int      m_openChatUserID = -1; // list highlight: DM = peer id, group = -groupId
     ChatKind m_chatKind       = ChatKind::None;
+    // Use the group ID only when the active conversation is a group.
     int      m_activeGroupId  = -1; // positive when m_chatKind == Group
     QString  m_currentUserName;
 
