@@ -8,6 +8,7 @@ void MessageSystem::resize() {
     delete[] msg;
     msg = temp;
 }
+
 bool MessageSystem::sendMessage(User* from, User* to, string text) {
     if (!from || !to || from == to) {
         cout << "invalid users" << endl;
@@ -37,6 +38,7 @@ bool MessageSystem::sendGroupMessage(User* from, int groupID, const string& text
     Group* g = groupSystem.findGroup(groupID);
     if (!g || !GroupSystem::isMember(g, from->userID)) return false;
     resize();
+    // Store a negative recipient ID to distinguish group conversations in shared message storage.
     msg[msgCount++] = new Message(from->userID, -groupID, text, std::time(nullptr));
     return true;
 }
