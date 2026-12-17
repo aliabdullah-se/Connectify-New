@@ -27,6 +27,7 @@ public:
                           QWidget *parent = nullptr);
 
 signals:
+    // Actions carry the requesting user's ID for resolving the pending request.
     void accepted(int fromUserId);
     void declined(int fromUserId);
 
