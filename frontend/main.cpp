@@ -19,6 +19,7 @@ int main(int argc, char *argv[]) {
 
     // Load QSS
     QFile styleFile(":/style.qss");
+    // Apply the embedded stylesheet when available. Qt otherwise uses its default styles.
     if (styleFile.open(QFile::ReadOnly)) {
         a.setStyleSheet(styleFile.readAll());
         styleFile.close();
