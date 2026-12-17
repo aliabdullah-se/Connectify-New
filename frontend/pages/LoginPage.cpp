@@ -109,6 +109,7 @@ LoginPage::LoginPage(QWidget* parent) : QWidget(parent) {
 }
 
 void LoginPage::onLoginClicked() {
+    // Trim the username for lookup and preserve the password exactly as entered.
     QString username = usernameEdit_->text().trimmed();
     QString password = passwordEdit_->text();
 
