@@ -339,6 +339,7 @@ void NewsFeedPage::addPost(int postID,
         timeAgo, likes, comments, canInteract, isLikedByMe, commentsList, isOwnPost
     );
 
+    // Forward each card action through the page so MainWindow can update the model.
     connect(card, &FeedPostCard::likeClicked,    this, &NewsFeedPage::likeClicked);
     connect(card, &FeedPostCard::commentClicked, this, &NewsFeedPage::commentClicked);
     connect(card, &FeedPostCard::deleteClicked,  this, &NewsFeedPage::deletePostClicked);
