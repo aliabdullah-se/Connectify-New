@@ -90,6 +90,7 @@ void User::acceptRequest(User* u) {
         if (request[i] == u) { found = true; break; }
     if (!found) { cout << "No request from this user." << endl; return; }
 
+    // Acceptance adds reciprocal follows as well as entries in both friendship lists.
     follow(u);
     u->follow(this);
 
