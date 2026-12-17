@@ -106,6 +106,7 @@ public:
     string email;
     string profileImagePath;
 
+    // These arrays reference users in the shared registry. Their counts mark the active entries.
     User **friends;
     int friendCount;
     User **request;
