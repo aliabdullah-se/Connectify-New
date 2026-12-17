@@ -97,6 +97,7 @@ void AdminDashboard::clearModPosts() {
         delete item->widget();
         delete item;
     }
+    // Reset the row count alongside the layout so later rows start from an empty list.
     modPostCount = 0;
 }
 
