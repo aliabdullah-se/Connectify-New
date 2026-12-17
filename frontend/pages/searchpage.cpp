@@ -203,6 +203,7 @@ void SearchPage::onSearchChanged(const QString &query) {
 
     searchQueryLabel->setText(QString("Showing results for: \"%1\"").arg(query.trimmed()));
 
+    // Filter the cached full list each time so shortening the query can restore results.
     QList<SearchUser> filtered;
     for (auto &u : m_allUsers) {
         if (u.name.toLower().contains(q) ||
