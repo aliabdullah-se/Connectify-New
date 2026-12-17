@@ -183,6 +183,7 @@ void SignupPage::setupUI() {
             signupBtn, &QPushButton::click);
 
     connect(showPasswordCheck, &QCheckBox::toggled, this, [this](bool checked) {
+        // Keep the password and confirmation fields in the same visibility mode.
         const auto mode = checked ? QLineEdit::Normal : QLineEdit::Password;
         passwordInput->setEchoMode(mode);
         confirmPasswordInput->setEchoMode(mode);
