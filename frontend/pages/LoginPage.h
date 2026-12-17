@@ -15,6 +15,7 @@ public:
     void clearFields();
 
 signals:
+    // The form emits the submitted values for MainWindow to check.
     void loginClicked(const QString& username, const QString& password);
     void signupLinkClicked();
 
