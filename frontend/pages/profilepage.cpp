@@ -169,6 +169,7 @@ void ProfilePage::clearPosts() {
 
 void ProfilePage::clearFriends() {
     if (!friendsLayout) return;
+    // Preserve the existing View All button when replacing the dynamic friend rows.
     bool hadViewAllButton = false;
 
     while (friendsLayout->count() > 0) {
