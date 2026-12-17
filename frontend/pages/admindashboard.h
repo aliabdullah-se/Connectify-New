@@ -58,6 +58,7 @@ public:
     void refreshUserSearch();
 
 signals:
+    // Emit model IDs so the controller can look up the selected record.
     void deleteUserClicked(int userID);
     void banUserClicked(int userID);
     void unbanUserClicked(int userID);
