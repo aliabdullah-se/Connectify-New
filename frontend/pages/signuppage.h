@@ -21,6 +21,7 @@ public:
 signals:
     // Emitted when user clicks Sign Up
     // Connect this to: signup(nextID++, username, password, "user")
+    // This signal carries the locally validated draft to MainWindow for account creation.
     void signupClicked(const QString &fullName,
                        const QString &username,
                        const QString &email,
