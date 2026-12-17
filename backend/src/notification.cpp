@@ -35,6 +35,7 @@ void NotificationSystem::addFriendRequestNotification(int targetUserID, int from
     notifications[notifCount++] = n;
 }
 
+// Match both users so resolving one request leaves the rest of the inbox in order.
 void NotificationSystem::removeFriendRequestNotifications(int targetUserID, int fromUserID) {
     int write = 0;
     for (int read = 0; read < notifCount; read++) {
