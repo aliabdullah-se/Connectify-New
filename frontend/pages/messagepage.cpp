@@ -226,6 +226,7 @@ void MessagePage::loadCurrentUser(int userID, const QString &name, const QString
     }
 }
 
+// Clear contact rows, the open conversation, and draft text before another session starts.
 void MessagePage::resetForNewSession() {
     m_currentUserID  = -1;
     m_openChatUserID = -1;
