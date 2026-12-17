@@ -183,15 +183,6 @@ target_link_libraries(ConnectifyUI PRIVATE Qt6::Widgets)
 
 ---
 
-## Console-Mode Backend (Optional)
+## Legacy console entry point
 
-The backend can also be run in pure console mode using `backend/main.cpp`. This mode does not require Qt and exercises all the OOP logic independently.
-
-To build console-only (manual):
-
-```bash
-g++ -std=c++17 backend/main.cpp backend/src/*.cpp -Ibackend/include -o connect_console
-./connect_console
-```
-
-This is useful for testing backend logic without the Qt dependency.
+`backend/main.cpp` contains the earlier text menu. It references the old `searchUsers` and `searchPosts` functions, and the shared persistence layer uses Qt's JSON APIs. Build `ConnectifyUI` with the CMake presets above for the active desktop application.

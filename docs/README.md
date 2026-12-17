@@ -16,6 +16,15 @@ The application ships with both a console-mode backend and a polished graphical 
 
 ---
 
+## Find the right guide
+
+| Goal | Start here |
+| --- | --- |
+| Build or launch the app | [Build and run](BUILD_AND_RUN.md) · [Troubleshooting](TROUBLESHOOTING.md) |
+| Walk through the app | [User guide](USER_GUIDE.md) · [Features](FEATURES.md) |
+| Trace a request through the layers | [Architecture](ARCHITECTURE.md) · [Qt signals and slots](QT_SIGNALS_AND_SLOTS.md) |
+| Understand the stored records | [Data format](DATA_FORMAT.md) · [Data structures](DATA_STRUCTURES.md) |
+
 ## Table of Contents — Evaluation Guide
 
 | # | Document | What It Covers |
