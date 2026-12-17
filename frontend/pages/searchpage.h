@@ -12,6 +12,7 @@
 // ─────────────────────────────────────────────────────
 //  Data structure for a search result user
 // ─────────────────────────────────────────────────────
+// Snapshot used to render and filter search rows using display fields and a user ID.
 struct SearchUser {
     int     userID;
     QString name;
