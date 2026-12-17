@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════
 //  mainwindow_integration.h  —  Full Integration Guide for Connectify
+//  The CMake target uses frontend/pages/mainwindow.h as its MainWindow declaration.
 //  QStackedWidget se sab pages switch honge
 // ═══════════════════════════════════════════════════════════════════
 
