@@ -98,6 +98,8 @@ LoginPage::LoginPage(QWidget* parent) : QWidget(parent) {
     outer->addWidget(card, 0, Qt::AlignVCenter);
     outer->addStretch();
 
+    // Pressing Enter in the password field follows the same validation
+    // path as clicking Login. Keep input checks in onLoginClicked.
     connect(loginBtn_,     &QPushButton::clicked,     this, &LoginPage::onLoginClicked);
     connect(signupBtn_,    &QPushButton::clicked,     this, &LoginPage::signupLinkClicked);
     connect(passwordEdit_, &QLineEdit::returnPressed, this, &LoginPage::onLoginClicked);
