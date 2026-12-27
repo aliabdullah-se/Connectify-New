@@ -179,6 +179,8 @@ void SignupPage::setupUI() {
     connect(loginLink, &QPushButton::clicked,
             this, &SignupPage::loginLinkClicked);
 
+    // Route Enter through the button so keyboard submission runs all
+    // field checks before signupClicked can be emitted.
     connect(confirmPasswordInput, &QLineEdit::returnPressed,
             signupBtn, &QPushButton::click);
 
