@@ -59,6 +59,8 @@ FeedPostCard::FeedPostCard(int postID,
     av->setFixedSize(40, 40);
     av->setAlignment(Qt::AlignCenter);
     const QString aPath = ownerAvatarPath.trimmed();
+    // Both an absent path and an unreadable photo fall back to initials.
+    // Skip empty name parts so repeated spaces do not consume either letter.
     if (!aPath.isEmpty()) {
         QPixmap circle = makeCirclePixmap(aPath, 40);
         if (!circle.isNull()) {
