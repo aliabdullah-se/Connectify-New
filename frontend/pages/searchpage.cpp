@@ -71,6 +71,8 @@ SearchResultRow::SearchResultRow(const SearchUser &user, QWidget *parent)
     infoVl->addWidget(nameLbl);
     infoVl->addWidget(usernameLbl);
 
+    // Email and bio share a 340-pixel budget per line. Measure each in
+    // its own font so the truncation point follows the rendered width.
     if (!user.email.trimmed().isEmpty()) {
         QLabel *emailLbl = new QLabel(user.email.trimmed());
         emailLbl->setObjectName("resultEmail");
