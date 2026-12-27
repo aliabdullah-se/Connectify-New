@@ -93,6 +93,8 @@ FriendRequestNotifRow::FriendRequestNotifRow(const QString &message, const QStri
     hl->addWidget(icon);
     hl->addLayout(rightCol);
 
+    // Disable both actions before notifying listeners so the same row
+    // cannot submit a second decision while the first is being handled.
     connect(acceptBtn, &QPushButton::clicked, this, [acceptBtn, declineBtn, this]()
             {
         acceptBtn->setEnabled(false);
