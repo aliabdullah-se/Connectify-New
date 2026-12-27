@@ -44,6 +44,8 @@ bool MessageSystem::sendGroupMessage(User* from, int groupID, const string& text
 }
 
 void MessageSystem::removeMessagesForGroup(int groupID) {
+    // The first kept slots hold surviving messages in their original order.
+    // Only that prefix remains live once msgCount is reset.
     int kept = 0;
     for (int i = 0; i < msgCount; i++) {
         if (msg[i]->receiverID == -groupID) {
