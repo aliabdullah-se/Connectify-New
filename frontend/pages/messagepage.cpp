@@ -21,6 +21,8 @@ static QString normalizedImagePath(const QString &raw)
     const QFileInfo cwd(QDir::current(), p);
     if (cwd.exists())
         return cwd.absoluteFilePath();
+    // A nonempty result can still fail to load. The caller tests the
+    // decoded image before using it as a pixmap.
     return p;
 }
 
