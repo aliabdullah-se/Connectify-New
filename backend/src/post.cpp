@@ -3,6 +3,8 @@
 // ==================== FIX: proper Post** resize (no UB cast) ====================
 void User::resizePosts(Post **&p, int count)
 {
+    // Only the pointer array is replaced. Existing Post objects keep their
+    // addresses, and the caller fills the extra slot after this returns.
     Post **temp = new Post *[count + 1];
     for (int i = 0; i < count; i++)
         temp[i] = p[i];
