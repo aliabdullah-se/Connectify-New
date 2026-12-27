@@ -8,6 +8,8 @@
 static QPixmap makeCirclePixmap(const QString &path, int size) {
     QPixmap px(path);
     if (px.isNull() || size <= 0) return QPixmap();
+    // Expanding fills the square without stretching the image. Drawing
+    // at the origin crops excess pixels from the right or bottom.
     QPixmap scaled = px.scaled(size, size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
     QPixmap circle(size, size);
     circle.fill(Qt::transparent);
