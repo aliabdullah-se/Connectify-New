@@ -55,6 +55,8 @@ void NotificationSystem::showNotifications(int userID, string userName) {
     for (int i = 0; i < notifCount; i++) {
         if (notifications[i]->targetUserID == userID) {
             char buffer[64];
+            // A failed time conversion should still display the message and count
+            // as a match so the empty-inbox notice stays hidden.
             std::tm* localTime = std::localtime(&notifications[i]->timestamp);
             if (localTime && std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", localTime)) {
                 cout << "[" << buffer << "] " << notifications[i]->message << endl;
