@@ -17,6 +17,18 @@ cmake --build --preset qt-debug
 
 Run the app from the repository root to use the root `data.json` and `notifications.txt` files. See the [build and run guide](docs/BUILD_AND_RUN.md) for MinGW and MSVC alternatives and for deploying Qt DLLs.
 
+## First session
+
+Use a disposable account when exploring the app. In a second account, send the first a friend request. Accept it from Notifications, then exchange a direct message. Restart from the same working directory to check what was saved.
+
+| Question | Guide |
+| --- | --- |
+| How does a button click reach a page handler? | [Qt signals and slots](docs/QT_SIGNALS_AND_SLOTS.md) |
+| Which records survive a restart? | [Local data format](docs/DATA_FORMAT.md) |
+| Why does the app fail to start on another machine? | [Troubleshooting](docs/TROUBLESHOOTING.md) |
+
+Keep personal test records out of commits. Review changes to the local data files before staging.
+
 ## Repository layout
 
 | Path | Role |
