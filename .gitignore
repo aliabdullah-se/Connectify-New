@@ -59,3 +59,7 @@ cmake-build-*/
 # Project-specific local output
 /Connectify-New.txt
 /build-*/
+
+# Local profiles, messages and notifications
+/data.json
+/notifications.txt
