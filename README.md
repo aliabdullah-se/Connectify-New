@@ -6,6 +6,14 @@ Connectify is a C++17 desktop social-networking coursework project. The Qt inter
 
 [**Windows developer preview · Qt runtime required**](https://github.com/aliabdullah-se/Connectify-New/releases/tag/v0.1.0-preview.1) · For testing with disposable data only.
 
+## Screenshots
+
+<img src=".github/images/feed.png" alt="Connectify news feed with a post box, a navigation menu and two friends' posts" width="100%">
+
+<img src=".github/images/login.png" alt="Connectify login page with username and password fields" width="560">
+
+The accounts and posts shown are sample data.
+
 ## Build and launch
 
 The Windows build uses a C++17 compiler and the matching Qt development SDK. Install Qt Widgets, Multimedia, and Multimedia Widgets, and make CMake and Ninja available in the terminal.
