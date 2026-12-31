@@ -1,6 +1,10 @@
 # Connectify
 
+![Qt Widgets · Account and feed  /  Backend · Requests and chat  /  Local storage · JSON and text](.github/images/guide.svg)
+
 Connectify is a C++17 desktop social-networking coursework project. The Qt interface brings together profiles, a news feed, friend requests, messaging, notifications, and an admin dashboard. The backend manages the records and saves them locally.
+
+[**Windows developer preview · Qt runtime required**](https://github.com/aliabdullah-se/Connectify-New/releases/tag/v0.1.0-preview.1) · For testing with disposable data only.
 
 ## Build and launch
 
@@ -15,7 +19,7 @@ cmake --build --preset qt-debug
 .\build-qt-debug\ConnectifyUI.exe
 ```
 
-Run the app from the repository root to use the root `data.json` and `notifications.txt` files. See the [build and run guide](docs/BUILD_AND_RUN.md) for MinGW and MSVC alternatives and for deploying Qt DLLs.
+The app reads and writes `data.json` and `notifications.txt` in its working directory. See the [build and run guide](docs/BUILD_AND_RUN.md) for MinGW and MSVC alternatives and for deploying Qt DLLs.
 
 ## First session
 
@@ -27,7 +31,15 @@ Use a disposable account when exploring the app. In a second account, send the f
 | Which records survive a restart? | [Local data format](docs/DATA_FORMAT.md) |
 | Why does the app fail to start on another machine? | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 
-Keep personal test records out of commits. Review changes to the local data files before staging.
+The root ignore rules exclude both local data files.
+
+## Trace a friend request
+
+<img src="frontend/resources/app_icon.png" alt="Connectify application icon" width="78">
+
+Follow `addFriendClicked` from the [search page](frontend/pages/searchpage.cpp) into [MainWindow](frontend/pages/mainwindow.cpp). The handler uses the notification system to record a pending request. The [notification page](frontend/pages/notificationpage.cpp) emits `friendRequestAccepted` when the recipient accepts. Compare that event with the [backend implementation](backend/src/notification.cpp).
+
+**Local demo only.** Accounts are stored in plain text and administrator setup is optional. Set the environment variable `CONNECTIFY_ADMIN_PASSWORD` before launch to initialize the [local administrator](docs/FEATURES.md). Leave it unset to skip setup. Use disposable details. Run from a dedicated writable directory to keep profiles and notifications together.
 
 ## Repository layout
 
