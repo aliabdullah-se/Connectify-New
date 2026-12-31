@@ -12,7 +12,7 @@ Closes #<!-- issue number, or remove this line -->
 - [ ] Breaking change (fix or feature that causes existing behaviour to change)
 - [ ] Refactor / code quality (no behaviour change)
 - [ ] Documentation update
-- [ ] Security fix (see [SECURITY.md](../SECURITY.md) if this addresses a vulnerability)
+- [ ] Security fix (see [SECURITY.md](https://github.com/aliabdullah-se/Connectify-New/blob/main/docs/SECURITY.md) if this addresses a vulnerability)
 
 ---
 

@@ -44,4 +44,4 @@ assignees: ''
 
 ---
 
-> ⚠️ **Security issue?** Do **not** file a public issue. Follow the process in [SECURITY.md](../../SECURITY.md) instead.
+> ⚠️ **Security issue?** Do **not** file a public issue. Follow the process in [SECURITY.md](https://github.com/aliabdullah-se/Connectify-New/blob/main/docs/SECURITY.md) instead.
