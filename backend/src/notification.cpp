@@ -6,7 +6,7 @@ using namespace std;
 NotificationSystem notifSystem;
 
 void NotificationSystem::resize() {
-    Notification** temp = new Notification * [notifCount + 1];
+    Notification** temp = new Notification*[notifCount + 1];
     for (int i = 0; i < notifCount; i++)
         temp[i] = notifications[i];
     delete[] notifications;
@@ -26,7 +26,8 @@ void NotificationSystem::addNotification(int targetID, string msg) {
     notifications[notifCount++] = n;
 }
 
-void NotificationSystem::addFriendRequestNotification(int targetUserID, int fromUserID, const string& message) {
+void NotificationSystem::addFriendRequestNotification(int targetUserID, int fromUserID,
+                                                      const string& message) {
     resize();
     Notification* n = new Notification();
     n->targetUserID = targetUserID;
@@ -44,7 +45,8 @@ void NotificationSystem::removeFriendRequestNotifications(int targetUserID, int 
     int write = 0;
     for (int read = 0; read < notifCount; read++) {
         Notification* n = notifications[read];
-        if (n->targetUserID == targetUserID && n->kind == NotifFriendRequest && n->relatedUserID == fromUserID) {
+        if (n->targetUserID == targetUserID && n->kind == NotifFriendRequest &&
+            n->relatedUserID == fromUserID) {
             delete n;
             continue;
         }
@@ -64,7 +66,8 @@ void NotificationSystem::showNotifications(int userID, string userName) {
             // A failed time conversion should still display the message and count
             // as a match so the empty-inbox notice stays hidden.
             std::tm* localTime = std::localtime(&notifications[i]->timestamp);
-            if (localTime && std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", localTime)) {
+            if (localTime &&
+                std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", localTime)) {
                 cout << "[" << buffer << "] " << notifications[i]->message << endl;
             } else {
                 cout << "[time unavailable] " << notifications[i]->message << endl;
@@ -72,7 +75,8 @@ void NotificationSystem::showNotifications(int userID, string userName) {
             found = true;
         }
     }
-    if (!found) cout << "No notifications." << endl;
+    if (!found)
+        cout << "No notifications." << endl;
 }
 
 // ==================== FILE HANDLING ====================
@@ -83,10 +87,14 @@ static string notif_encode(const string& s) {
     // Escape pipes and line breaks so each message stays inside one field on one physical
     // line.
     for (char c : s) {
-        if (c == '|')  out += "\\p";
-        else if (c == '\n') out += "\\n";
-        else if (c == '\\') out += "\\\\";
-        else                out += c;
+        if (c == '|')
+            out += "\\p";
+        else if (c == '\n')
+            out += "\\n";
+        else if (c == '\\')
+            out += "\\\\";
+        else
+            out += c;
     }
     return out;
 }
@@ -98,12 +106,18 @@ static string notif_decode(const string& s) {
         // both loop iterations.
         if (s[i] == '\\' && i + 1 < (int)s.size()) {
             char next = s[i + 1];
-            if (next == 'p') { out += '|';  i++; }
-            else if (next == 'n') { out += '\n'; i++; }
-            else if (next == '\\') { out += '\\'; i++; }
-            else out += s[i];
-        }
-        else {
+            if (next == 'p') {
+                out += '|';
+                i++;
+            } else if (next == 'n') {
+                out += '\n';
+                i++;
+            } else if (next == '\\') {
+                out += '\\';
+                i++;
+            } else
+                out += s[i];
+        } else {
             out += s[i];
         }
     }
@@ -112,50 +126,58 @@ static string notif_decode(const string& s) {
 
 void NotificationSystem::saveToFile(const string& filename) {
     ofstream f(filename);
-    if (!f) { cout << "[Save] Cannot open " << filename << endl; return; }
+    if (!f) {
+        cout << "[Save] Cannot open " << filename << endl;
+        return;
+    }
 
     // Save the active count first so the reader knows exactly how many rows belong to this
     // snapshot.
     f << notifCount << "\n";
     for (int i = 0; i < notifCount; i++) {
-        f << notifications[i]->targetUserID << "|"
-            << (long long)notifications[i]->timestamp << "|"
-            << (notifications[i]->seen ? 1 : 0) << "|"
-            << notifications[i]->kind << "|"
-            << notifications[i]->relatedUserID << "|"
-            << notif_encode(notifications[i]->message) << "\n";
+        f << notifications[i]->targetUserID << "|" << (long long)notifications[i]->timestamp
+          << "|" << (notifications[i]->seen ? 1 : 0) << "|" << notifications[i]->kind << "|"
+          << notifications[i]->relatedUserID << "|" << notif_encode(notifications[i]->message)
+          << "\n";
     }
 }
 
 void NotificationSystem::loadFromFile(const string& filename) {
     ifstream f(filename);
-    if (!f) return;
+    if (!f)
+        return;
 
     // Discard the separator after the numeric count before switching to whole-line reads.
-    int cnt; f >> cnt; f.ignore();
+    int cnt;
+    f >> cnt;
+    f.ignore();
     for (int i = 0; i < cnt; i++) {
         string line;
-        if (!getline(f, line)) break;
+        if (!getline(f, line))
+            break;
 
         // id|ts|seen|message  (legacy)
         // id|ts|seen|kind|relatedUserID|message  (current)
         size_t p1 = line.find('|');
-        if (p1 == string::npos) continue;
+        if (p1 == string::npos)
+            continue;
         size_t p2 = line.find('|', p1 + 1);
-        if (p2 == string::npos) continue;
+        if (p2 == string::npos)
+            continue;
         size_t p3 = line.find('|', p2 + 1);
-        if (p3 == string::npos) continue;
+        if (p3 == string::npos)
+            continue;
 
-        int    tid  = stoi(line.substr(0, p1));
+        int tid = stoi(line.substr(0, p1));
         // Parse timestamps at long long width before converting them to the platform's time_t.
-        time_t ts   = (time_t)stoll(line.substr(p1 + 1, p2 - p1 - 1));
-        bool   seen = stoi(line.substr(p2 + 1, p3 - p2 - 1)) != 0;
+        time_t ts = (time_t)stoll(line.substr(p1 + 1, p2 - p1 - 1));
+        bool seen = stoi(line.substr(p2 + 1, p3 - p2 - 1)) != 0;
 
         string tail = line.substr(p3 + 1);
         // Legacy rows have no action fields. Start with an ordinary notification and no
         // related account.
-        int    kind = NotifNormal;
-        int    rel  = -1;
+        int kind = NotifNormal;
+        int rel = -1;
         string msg;
 
         size_t t1 = tail.find('|');
@@ -167,8 +189,8 @@ void NotificationSystem::loadFromFile(const string& filename) {
             // kind leaves the entire tail available as a legacy message.
             if (kStr == "0" || kStr == "1") {
                 kind = stoi(kStr);
-                rel  = stoi(rStr);
-                msg  = notif_decode(tail.substr(t2 + 1));
+                rel = stoi(rStr);
+                msg = notif_decode(tail.substr(t2 + 1));
             } else {
                 msg = notif_decode(tail);
             }
@@ -181,11 +203,11 @@ void NotificationSystem::loadFromFile(const string& filename) {
         resize();
         Notification* n = new Notification();
         n->targetUserID = tid;
-        n->timestamp    = ts;
-        n->seen         = seen;
-        n->kind         = kind;
+        n->timestamp = ts;
+        n->seen = seen;
+        n->kind = kind;
         n->relatedUserID = rel;
-        n->message      = msg;
+        n->message = msg;
         notifications[notifCount++] = n;
     }
 }
