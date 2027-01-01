@@ -22,22 +22,20 @@ signals:
     // Emitted when user clicks Sign Up
     // Connect this to: signup(nextID++, username, password, "user")
     // This signal carries the locally validated draft to MainWindow for account creation.
-    void signupClicked(const QString &fullName,
-                       const QString &username,
-                       const QString &email,
+    void signupClicked(const QString &fullName, const QString &username, const QString &email,
                        const QString &password);
 
-    void loginLinkClicked();   // navigate back to LoginPage
+    void loginLinkClicked(); // navigate back to LoginPage
 
 private:
-    QLineEdit   *fullNameInput;
-    QLineEdit   *usernameInput;
-    QLineEdit   *emailInput;
-    QLineEdit   *passwordInput;
-    QLineEdit   *confirmPasswordInput;
-    QCheckBox   *showPasswordCheck;
+    QLineEdit *fullNameInput;
+    QLineEdit *usernameInput;
+    QLineEdit *emailInput;
+    QLineEdit *passwordInput;
+    QLineEdit *confirmPasswordInput;
+    QCheckBox *showPasswordCheck;
     QPushButton *signupBtn;
-    QLabel      *errorLabel;
+    QLabel *errorLabel;
 
     void setupUI();
     void applyStyles();
