@@ -148,6 +148,8 @@ void NotificationPage::loadNotifications(int userID)
             continue;
 
         QString timeStr = "";
+        // Leave the time label blank for missing timestamps instead of displaying the Unix
+        // epoch.
         if (n->timestamp > 0)
         {
             QDateTime dt = QDateTime::fromSecsSinceEpoch(n->timestamp);
