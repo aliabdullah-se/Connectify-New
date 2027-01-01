@@ -173,6 +173,8 @@ void NotificationPage::loadNotifications(int userID)
         count++;
     }
 
+    // Show the empty state according to this user's rows, even if other accounts have
+    // notifications.
     if (count > 0)
         emptyLabel->hide();
     else
