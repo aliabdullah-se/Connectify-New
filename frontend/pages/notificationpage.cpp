@@ -141,6 +141,8 @@ void NotificationPage::loadNotifications(int userID)
 
     int count = 0;
     // Iterate in reverse to show newest first
+    // Read from the last appended notification toward the first to show recent arrivals at the
+    // top.
     for (int i = notifSystem.getCount() - 1; i >= 0; i--)
     {
         auto *n = notifSystem.getAt(i);
