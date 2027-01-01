@@ -12,8 +12,9 @@ using namespace std;
 
 // ==================== GLOBAL VARIABLES ====================
 User** users = nullptr;
-int    userCount = 0;int nextID = 1;
-int    nextGroupID = 1;
+int userCount = 0;
+int nextID = 1;
+int nextGroupID = 1;
 MessageSystem msgSystem;
 GroupSystem groupSystem;
 ModerationSystem modSystem;
@@ -23,7 +24,8 @@ static void ensureDefaultAdminAccount() {
     const string defaultAdminUser = "Jeffrey_epstien";
     // Local-only admin setup. Existing profiles keep their credentials if unset.
     const char* adminPassword = std::getenv("CONNECTIFY_ADMIN_PASSWORD");
-    if (!adminPassword || !*adminPassword) return;
+    if (!adminPassword || !*adminPassword)
+        return;
     const string defaultAdminPass(adminPassword);
 
     for (int i = 0; i < userCount; i++) {
@@ -44,7 +46,7 @@ static void ensureDefaultAdminAccount() {
 void User::resize(User**& u, int count) {
     // Growing by one slot copies the full pointer list. Repeated appends therefore take
     // quadratic time.
-    User** temp = new User * [count + 1];
+    User** temp = new User*[count + 1];
     for (int i = 0; i < count; i++)
         temp[i] = u[i];
     delete[] u;
@@ -52,19 +54,34 @@ void User::resize(User**& u, int count) {
 }
 
 bool User::sendRequest(User* u) {
-    if (u == nullptr) { cout << "User not found." << endl; return false; }
-    if (u == this) { cout << "Cannot send request to yourself." << endl; return false; }
+    if (u == nullptr) {
+        cout << "User not found." << endl;
+        return false;
+    }
+    if (u == this) {
+        cout << "Cannot send request to yourself." << endl;
+        return false;
+    }
 
     for (int i = 0; i < friendCount; i++)
-        if (friends[i] == u) { cout << "Already friends." << endl; return false; }
+        if (friends[i] == u) {
+            cout << "Already friends." << endl;
+            return false;
+        }
 
     // Check both inboxes. An incoming request can be accepted, while an outgoing one is
     // already waiting for a response.
     for (int i = 0; i < requestCount; i++)
-        if (request[i] == u) { cout << "They already sent you a request — accept it instead." << endl; return false; }
+        if (request[i] == u) {
+            cout << "They already sent you a request — accept it instead." << endl;
+            return false;
+        }
 
     for (int i = 0; i < u->requestCount; i++)
-        if (u->request[i] == this) { cout << "Request already sent." << endl; return false; }
+        if (u->request[i] == this) {
+            cout << "Request already sent." << endl;
+            return false;
+        }
 
     // Store a pending invitation on the recipient. The sender's own request list contains
     // incoming invitations.
@@ -75,12 +92,14 @@ bool User::sendRequest(User* u) {
 }
 
 void User::follow(User* to) {
-    if (to == nullptr || to == this) return;
+    if (to == nullptr || to == this)
+        return;
 
     // One successful follow updates both sides. Stop before either append when the
     // relationship already exists.
     for (int i = 0; i < followingCount; i++)
-        if (following[i] == to) return;
+        if (following[i] == to)
+            return;
 
     resize(following, followingCount);
     following[followingCount++] = to;
@@ -91,13 +110,22 @@ void User::follow(User* to) {
 
 void User::acceptRequest(User* u) {
     for (int i = 0; i < friendCount; i++)
-        if (friends[i] == u) { cout << "Already friends." << endl; return; }
+        if (friends[i] == u) {
+            cout << "Already friends." << endl;
+            return;
+        }
 
     // Confirm the invitation is still pending before updating either friendship list.
     bool found = false;
     for (int i = 0; i < requestCount; i++)
-        if (request[i] == u) { found = true; break; }
-    if (!found) { cout << "No request from this user." << endl; return; }
+        if (request[i] == u) {
+            found = true;
+            break;
+        }
+    if (!found) {
+        cout << "No request from this user." << endl;
+        return;
+    }
 
     // Acceptance adds reciprocal follows as well as entries in both friendship lists.
     follow(u);
@@ -113,7 +141,7 @@ void User::acceptRequest(User* u) {
 
     // Only the pending entry remains to be cleared. rejectRequest removes
     // that entry without undoing the friendship recorded above.
-    rejectRequest(u);  // remove from request list
+    rejectRequest(u); // remove from request list
 }
 
 void User::rejectRequest(User* u) {
@@ -129,43 +157,44 @@ void User::rejectRequest(User* u) {
     }
 }
 
-
-
 //void User::showPosts() {
 //    if (postCount == 0) { cout << "No posts yet." << endl; return; }
 //    for (int i = 0; i < postCount; i++)
 //        posts[i]->display();
 //}
 
-
-
 // ==================== GLOBAL FUNCTIONS ====================
 
 bool userNameExist(string n) {
     for (int i = 0; i < userCount; i++)
-        if (users[i]->userName == n) return true;
+        if (users[i]->userName == n)
+            return true;
     return false;
 }
 
 bool emailTaken(string e, int exceptUserID) {
-    if (e.empty()) return false;
+    if (e.empty())
+        return false;
     for (int i = 0; i < userCount; i++) {
         // A profile edit can retain its own email. Registration passes a negative ID so every
         // existing account is checked.
-        if (exceptUserID >= 0 && users[i]->userID == exceptUserID) continue;
-        if (users[i]->email == e) return true;
+        if (exceptUserID >= 0 && users[i]->userID == exceptUserID)
+            continue;
+        if (users[i]->email == e)
+            return true;
     }
     return false;
 }
 
 bool adminExist() {
     for (int i = 0; i < userCount; i++)
-        if (users[i]->role == "admin" || users[i]->role == "Admin") return true;
+        if (users[i]->role == "admin" || users[i]->role == "Admin")
+            return true;
     return false;
 }
 
 void resizeUsers() {
-    User** temp = new User * [userCount + 1];
+    User** temp = new User*[userCount + 1];
     for (int i = 0; i < userCount; i++)
         temp[i] = users[i];
     // Only the registry array moves. Existing friend pointers still refer to the same user
@@ -175,7 +204,10 @@ void resizeUsers() {
 }
 
 void signup(int id, string usern, string pass, string rol, string email) {
-    if (userNameExist(usern)) { cout << "Username already exists." << endl; return; }
+    if (userNameExist(usern)) {
+        cout << "Username already exists." << endl;
+        return;
+    }
     if (!email.empty() && emailTaken(email, -1)) {
         cout << "Email already in use." << endl;
         return;
@@ -184,9 +216,13 @@ void signup(int id, string usern, string pass, string rol, string email) {
     // Normalize a copy for role selection so mixed-case input reaches the same constructor
     // branch.
     string roleLower = rol;
-    for (char& c : roleLower) c = tolower(c);
+    for (char& c : roleLower)
+        c = tolower(c);
 
-    if (roleLower == "admin" && adminExist()) { cout << "Admin already exists." << endl; return; }
+    if (roleLower == "admin" && adminExist()) {
+        cout << "Admin already exists." << endl;
+        return;
+    }
 
     resizeUsers();
 
@@ -235,17 +271,19 @@ void removeUserReferences(int targetID) {
     modSystem.pendingAppeals.resize(writeA); // trim the vector
     for (int i = 0; i < userCount; i++) {
         User* u = users[i];
-        if (u->userID == targetID) continue;
+        if (u->userID == targetID)
+            continue;
 
         auto removeFrom = [](User**& arr, int& count, int targetID) {
             for (int j = 0; j < count; j++) {
                 if (arr[j]->userID == targetID) {
-                    for (int k = j; k < count - 1; k++) arr[k] = arr[k + 1];
+                    for (int k = j; k < count - 1; k++)
+                        arr[k] = arr[k + 1];
                     count--;
                     return;
                 }
             }
-            };
+        };
 
         removeFrom(u->friends, u->friendCount, targetID);
         removeFrom(u->request, u->requestCount, targetID);
@@ -255,7 +293,10 @@ void removeUserReferences(int targetID) {
 }
 
 void deleteAccount(int index) {
-    if (index < 0 || index >= userCount) { cout << "No such user found." << endl; return; }
+    if (index < 0 || index >= userCount) {
+        cout << "No such user found." << endl;
+        return;
+    }
     // The cleanup walks other users' pointers to read IDs. Keep the departing account alive
     // until that walk completes.
     removeUserReferences(users[index]->userID);
@@ -270,27 +311,36 @@ void deleteAccount(int index) {
 
 void adminDelete(int adminIndex, string u) {
     if (users[adminIndex]->role != "admin" && users[adminIndex]->role != "Admin") {
-        cout << "Access denied." << endl; return;
+        cout << "Access denied." << endl;
+        return;
     }
-  
+
     int index = -1;
     for (int i = 0; i < userCount; i++)
-        if (users[i]->userName == u) { index = i; break; }
-    if (index == -1) { cout << "No such user found." << endl; return; }
+        if (users[i]->userName == u) {
+            index = i;
+            break;
+        }
+    if (index == -1) {
+        cout << "No such user found." << endl;
+        return;
+    }
     // The target's role is checked separately from the acting administrator's role.
-    if (users[index]->role == "admin" || users[index]->role == "Admin") return;
+    if (users[index]->role == "admin" || users[index]->role == "Admin")
+        return;
 
     deleteAccount(index);
 }
 
 void display(int adminIndex) {
     if (users[adminIndex]->role != "admin" && users[adminIndex]->role != "Admin") {
-        cout << "Access denied." << endl; return;
+        cout << "Access denied." << endl;
+        return;
     }
     for (int i = 0; i < userCount; i++) {
         cout << "User ID   : " << users[i]->userID << endl;
         cout << "Username  : " << users[i]->userName << endl;
-       // cout << "Role      : " << users[i]->role << endl;
+        // cout << "Role      : " << users[i]->role << endl;
         cout << "-------------------------" << endl;
     }
 }
@@ -318,11 +368,13 @@ void GroupSystem::resizeGroups() {
 }
 
 bool GroupSystem::isMember(Group* g, int userID) {
-    if (!g) return false;
+    if (!g)
+        return false;
     // Membership follows persistent user IDs, so compacting the account registry cannot change
     // the group roster.
     for (int id : g->memberIDs)
-        if (id == userID) return true;
+        if (id == userID)
+            return true;
     return false;
 }
 
@@ -335,7 +387,8 @@ Group* GroupSystem::findGroup(int groupID) {
 
 Group* GroupSystem::createGroup(User* creator, const string& name, const string& iconPath,
                                 const vector<int>& friendUserIDs) {
-    if (!creator || name.empty()) return nullptr;
+    if (!creator || name.empty())
+        return nullptr;
 
     vector<int> members;
     members.push_back(creator->userID);
@@ -343,27 +396,37 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
     for (int fid : friendUserIDs) {
         // The creator is already in the initial roster. A repeated creator ID cannot count as
         // an invitee.
-        if (fid == creator->userID) continue;
+        if (fid == creator->userID)
+            continue;
         bool isFriend = false;
         for (int i = 0; i < creator->friendCount; i++)
-            if (creator->friends[i]->userID == fid) { isFriend = true; break; }
-        if (!isFriend) continue;
+            if (creator->friends[i]->userID == fid) {
+                isFriend = true;
+                break;
+            }
+        if (!isFriend)
+            continue;
         bool dup = false;
         for (int m : members)
-            if (m == fid) { dup = true; break; }
-        if (!dup) members.push_back(fid);
+            if (m == fid) {
+                dup = true;
+                break;
+            }
+        if (!dup)
+            members.push_back(fid);
     }
 
     // Check the filtered membership rather than the submitted list. Repeated IDs can leave the
     // creator alone.
-    if (members.size() < 2) return nullptr;
+    if (members.size() < 2)
+        return nullptr;
 
     resizeGroups();
     Group* g = new Group();
     // Allocate a group ID only after validating the roster so a rejected group consumes no ID.
-    g->groupID   = nextGroupID++;
-    g->name      = name;
-    g->iconPath  = iconPath;
+    g->groupID = nextGroupID++;
+    g->name = name;
+    g->iconPath = iconPath;
     g->creatorID = creator->userID;
     g->memberIDs = members;
     groups[groupCount++] = g;
@@ -371,32 +434,42 @@ Group* GroupSystem::createGroup(User* creator, const string& name, const string&
 }
 
 bool GroupSystem::setGroupName(int groupID, User* actor, const string& newName) {
-    if (newName.empty()) return false;
+    if (newName.empty())
+        return false;
     Group* g = findGroup(groupID);
     // Any current member can rename a group. Removing another member has a separate creator
     // check.
-    if (!g || !actor || !isMember(g, actor->userID)) return false;
+    if (!g || !actor || !isMember(g, actor->userID))
+        return false;
     g->name = newName;
     return true;
 }
 
-bool GroupSystem::addMembersToGroup(int groupID, User* actor, const vector<int>& friendUserIDs) {
+bool GroupSystem::addMembersToGroup(int groupID, User* actor,
+                                    const vector<int>& friendUserIDs) {
     Group* g = findGroup(groupID);
-    if (!g || !actor || !isMember(g, actor->userID)) return false;
+    if (!g || !actor || !isMember(g, actor->userID))
+        return false;
 
     bool any = false;
     // Process invitees independently. One eligible addition is enough for success even if
     // other entries are skipped.
     for (int fid : friendUserIDs) {
-        if (fid == actor->userID) continue;
-        if (isMember(g, fid)) continue;
+        if (fid == actor->userID)
+            continue;
+        if (isMember(g, fid))
+            continue;
 
         // Check the inviting member's friendships here, even when someone else founded the
         // group.
         bool isFriend = false;
         for (int i = 0; i < actor->friendCount; i++)
-            if (actor->friends[i]->userID == fid) { isFriend = true; break; }
-        if (!isFriend) continue;
+            if (actor->friends[i]->userID == fid) {
+                isFriend = true;
+                break;
+            }
+        if (!isFriend)
+            continue;
 
         g->memberIDs.push_back(fid);
         any = true;
@@ -406,10 +479,12 @@ bool GroupSystem::addMembersToGroup(int groupID, User* actor, const vector<int>&
 
 bool GroupSystem::removeMember(int groupID, User* actor, int memberUserID) {
     Group* g = findGroup(groupID);
-    if (!g || !actor || actor->userID != g->creatorID) return false;
+    if (!g || !actor || actor->userID != g->creatorID)
+        return false;
     // The only actor permitted to remove members is the creator. This guard keeps that actor
     // in the group.
-    if (memberUserID == actor->userID) return false;
+    if (memberUserID == actor->userID)
+        return false;
 
     // Old: auto it = std::find(v.begin(), v.end(), memberUserID);  (needs <algorithm>)
     // New: manually find the index using a simple for loop
@@ -439,19 +514,22 @@ int getFirstAdminUserID() {
 bool ModerationSystem::alreadyReportedPair(int reporterID, int reportedID) const {
     // The pair is ordered. A report from A about B does not consume B's ability to report A.
     for (const auto& r : reports)
-        if (r.reporterID == reporterID && r.reportedID == reportedID) return true;
+        if (r.reporterID == reporterID && r.reportedID == reportedID)
+            return true;
     return false;
 }
 
 bool ModerationSystem::addReport(User* reporter, int reportedUserID, const string& reason) {
-    if (!reporter || reportedUserID == reporter->userID) return false;
-    if (alreadyReportedPair(reporter->userID, reportedUserID)) return false;
+    if (!reporter || reportedUserID == reporter->userID)
+        return false;
+    if (alreadyReportedPair(reporter->userID, reportedUserID))
+        return false;
 
     UserReport ur;
     ur.reporterID = reporter->userID;
     ur.reportedID = reportedUserID;
-    ur.reason     = reason;          // Store why the report was made
-    ur.timestamp  = std::time(nullptr);
+    ur.reason = reason; // Store why the report was made
+    ur.timestamp = std::time(nullptr);
     reports.push_back(ur);
     return true;
 }
@@ -476,21 +554,25 @@ int ModerationSystem::reportCountAgainst(int reportedUserID) const {
     int c = 0;
     // Count the reports naming this account as the subject, regardless of who submitted them.
     for (const auto& r : reports)
-        if (r.reportedID == reportedUserID) c++;
+        if (r.reportedID == reportedUserID)
+            c++;
     return c;
 }
 
 bool ModerationSystem::hasPendingAppeal(int userID) const {
     for (const auto& a : pendingAppeals)
-        if (a.userID == userID) return true;
+        if (a.userID == userID)
+            return true;
     return false;
 }
 
 void ModerationSystem::addAppeal(int userID, const string& msg) {
-    if (msg.empty()) return;
+    if (msg.empty())
+        return;
     // The first pending text stays on file until the appeal is removed, even if another
     // submission has different text.
-    if (hasPendingAppeal(userID)) return;
+    if (hasPendingAppeal(userID))
+        return;
     BanAppeal a;
     a.userID = userID;
     a.message = msg;
@@ -550,7 +632,7 @@ void saveData() {
     root["nextID"] = nextID;
     root["nextGroupID"] = nextGroupID;
     root["userCount"] = userCount;
-    
+
     QJsonArray usersArr;
     for (int i = 0; i < userCount; i++) {
         QJsonObject uObj;
@@ -579,19 +661,19 @@ void saveData() {
             pObj["videoPath"] = QString::fromStdString(p->videoPath);
             pObj["timestamp"] = (qint64)p->timestamp;
             pObj["likeCount"] = p->likeCount;
-            
+
             QJsonArray likedByArr;
             for (int id : p->likedBy) {
                 likedByArr.append(id);
             }
             pObj["likedBy"] = likedByArr;
-            
+
             QJsonArray commentsArr;
             for (int k = 0; k < p->commentCount; k++) {
                 commentsArr.append(QString::fromStdString(p->comments[k]));
             }
             pObj["comments"] = commentsArr;
-            
+
             postsArr.append(pObj);
         }
     }
@@ -601,23 +683,31 @@ void saveData() {
     QJsonArray reqArr;
     QJsonArray folArr;
     QJsonArray followingArr;
-    
+
     for (int i = 0; i < userCount; i++) {
         int u1 = users[i]->userID;
         for (int j = 0; j < users[i]->friendCount; j++) {
-            QJsonArray edge; edge.append(u1); edge.append(users[i]->friends[j]->userID);
+            QJsonArray edge;
+            edge.append(u1);
+            edge.append(users[i]->friends[j]->userID);
             friendsArr.append(edge);
         }
         for (int j = 0; j < users[i]->requestCount; j++) {
-            QJsonArray edge; edge.append(u1); edge.append(users[i]->request[j]->userID);
+            QJsonArray edge;
+            edge.append(u1);
+            edge.append(users[i]->request[j]->userID);
             reqArr.append(edge);
         }
         for (int j = 0; j < users[i]->followerCount; j++) {
-            QJsonArray edge; edge.append(u1); edge.append(users[i]->follower[j]->userID);
+            QJsonArray edge;
+            edge.append(u1);
+            edge.append(users[i]->follower[j]->userID);
             folArr.append(edge);
         }
         for (int j = 0; j < users[i]->followingCount; j++) {
-            QJsonArray edge; edge.append(u1); edge.append(users[i]->following[j]->userID);
+            QJsonArray edge;
+            edge.append(u1);
+            edge.append(users[i]->following[j]->userID);
             followingArr.append(edge);
         }
     }
@@ -648,7 +738,8 @@ void saveData() {
         go["iconPath"] = QString::fromStdString(g->iconPath);
         go["creatorID"] = g->creatorID;
         QJsonArray memb;
-        for (int id : g->memberIDs) memb.append(id);
+        for (int id : g->memberIDs)
+            memb.append(id);
         go["memberIDs"] = memb;
         groupsArr.append(go);
     }
@@ -659,8 +750,8 @@ void saveData() {
         QJsonObject o;
         o["reporterID"] = r.reporterID;
         o["reportedID"] = r.reportedID;
-        o["reason"]     = QString::fromStdString(r.reason); // Save the report reason
-        o["timestamp"]  = (qint64)r.timestamp;
+        o["reason"] = QString::fromStdString(r.reason); // Save the report reason
+        o["timestamp"] = (qint64)r.timestamp;
         repArr.append(o);
     }
     root["userReports"] = repArr;
@@ -681,7 +772,7 @@ void saveData() {
         file.write(doc.toJson());
         file.close();
     }
-    
+
     notifSystem.saveToFile("notifications.txt");
 }
 
@@ -696,12 +787,14 @@ void loadData() {
     file.close();
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
-    if (!doc.isObject()) return;
-    
+    if (!doc.isObject())
+        return;
+
     QJsonObject root = doc.object();
-    
+
     if (users != nullptr) {
-        for (int i=0; i<userCount; i++) delete users[i];
+        for (int i = 0; i < userCount; i++)
+            delete users[i];
         delete[] users;
         users = nullptr;
     }
@@ -750,8 +843,9 @@ void loadData() {
         UserReport ur;
         ur.reporterID = o["reporterID"].toInt();
         ur.reportedID = o["reportedID"].toInt();
-        ur.reason     = o["reason"].toString().toStdString(); // Load reason (empty string if old data)
-        ur.timestamp  = (time_t)o["timestamp"].toVariant().toLongLong();
+        ur.reason =
+            o["reason"].toString().toStdString(); // Load reason (empty string if old data)
+        ur.timestamp = (time_t)o["timestamp"].toVariant().toLongLong();
         modSystem.reports.push_back(ur);
     }
     QJsonArray appArr = root["banAppeals"].toArray();
@@ -763,7 +857,7 @@ void loadData() {
         ba.timestamp = (time_t)o["timestamp"].toVariant().toLongLong();
         modSystem.pendingAppeals.push_back(ba);
     }
-    
+
     QJsonArray usersArr = root["users"].toArray();
     userCount = usersArr.size();
     if (userCount > 0) {
@@ -774,7 +868,7 @@ void loadData() {
             string uname = uObj["userName"].toString().toStdString();
             string upass = uObj["password"].toString().toStdString();
             string urole = uObj["role"].toString().toStdString();
-            
+
             if (urole == "admin" || urole == "Admin") {
                 users[i] = new Admin(uid, uname, upass);
             } else {
@@ -787,10 +881,11 @@ void loadData() {
             users[i]->profileImagePath = uObj["profileImagePath"].toString().toStdString();
         }
     }
-    
+
     auto findUser = [&](int id) -> User* {
-        for (int i=0; i<userCount; i++) {
-            if (users[i]->userID == id) return users[i];
+        for (int i = 0; i < userCount; i++) {
+            if (users[i]->userID == id)
+                return users[i];
         }
         return nullptr;
     };
@@ -800,8 +895,9 @@ void loadData() {
         QJsonObject pObj = postsArr[i].toObject();
         int ownerID = pObj["ownerID"].toInt();
         User* owner = findUser(ownerID);
-        if (!owner) continue;
-        
+        if (!owner)
+            continue;
+
         Post* p = new Post();
         p->postID = pObj["postID"].toInt();
         p->content = pObj["content"].toString().toStdString();
@@ -809,20 +905,21 @@ void loadData() {
         p->videoPath = pObj["videoPath"].toString().toStdString();
         p->timestamp = (time_t)pObj["timestamp"].toVariant().toLongLong();
         p->likeCount = pObj["likeCount"].toInt();
-        
+
         QJsonArray likedByArr = pObj["likedBy"].toArray();
-        for (int j=0; j<likedByArr.size(); j++) {
+        for (int j = 0; j < likedByArr.size(); j++) {
             p->likedBy.push_back(likedByArr[j].toInt());
         }
-        
+
         QJsonArray commentsArr = pObj["comments"].toArray();
         p->commentCount = commentsArr.size();
-        for (int j=0; j<p->commentCount && j<50; j++) {
+        for (int j = 0; j < p->commentCount && j < 50; j++) {
             p->comments[j] = commentsArr[j].toString().toStdString();
         }
-        
+
         Post** tempP = new Post*[owner->postCount + 1];
-        for (int k = 0; k < owner->postCount; k++) tempP[k] = owner->posts[k];
+        for (int k = 0; k < owner->postCount; k++)
+            tempP[k] = owner->posts[k];
         tempP[owner->postCount] = p;
         delete[] owner->posts;
         owner->posts = tempP;
@@ -831,7 +928,7 @@ void loadData() {
 
     QJsonObject rel = root["relations"].toObject();
     QJsonArray friendsArr = rel["friends"].toArray();
-    for (int i=0; i<friendsArr.size(); i++) {
+    for (int i = 0; i < friendsArr.size(); i++) {
         QJsonArray edge = friendsArr[i].toArray();
         User* u1 = findUser(edge[0].toInt());
         User* u2 = findUser(edge[1].toInt());
@@ -841,7 +938,7 @@ void loadData() {
         }
     }
     QJsonArray reqArr = rel["requests"].toArray();
-    for (int i=0; i<reqArr.size(); i++) {
+    for (int i = 0; i < reqArr.size(); i++) {
         QJsonArray edge = reqArr[i].toArray();
         User* u1 = findUser(edge[0].toInt());
         User* u2 = findUser(edge[1].toInt());
@@ -851,7 +948,7 @@ void loadData() {
         }
     }
     QJsonArray folArr = rel["followers"].toArray();
-    for (int i=0; i<folArr.size(); i++) {
+    for (int i = 0; i < folArr.size(); i++) {
         QJsonArray edge = folArr[i].toArray();
         User* u1 = findUser(edge[0].toInt());
         User* u2 = findUser(edge[1].toInt());
@@ -861,7 +958,7 @@ void loadData() {
         }
     }
     QJsonArray followingArr = rel["following"].toArray();
-    for (int i=0; i<followingArr.size(); i++) {
+    for (int i = 0; i < followingArr.size(); i++) {
         QJsonArray edge = followingArr[i].toArray();
         User* u1 = findUser(edge[0].toInt());
         User* u2 = findUser(edge[1].toInt());
@@ -872,17 +969,17 @@ void loadData() {
     }
 
     QJsonArray msgArr = root["messages"].toArray();
-    for (int i=0; i<msgArr.size(); i++) {
+    for (int i = 0; i < msgArr.size(); i++) {
         QJsonObject mObj = msgArr[i].toObject();
         int s = mObj["senderID"].toInt();
         int r = mObj["receiverID"].toInt();
         string text = mObj["text"].toString().toStdString();
         time_t ts = (time_t)mObj["timestamp"].toVariant().toLongLong();
-        
+
         msgSystem.resize();
         msgSystem.msg[msgSystem.msgCount++] = new Message(s, r, text, ts);
     }
-    
+
     notifSystem.loadFromFile("notifications.txt");
     ensureDefaultAdminAccount();
 }
@@ -897,10 +994,3 @@ void freeAllData() {
     }
     userCount = 0;
 }
-
-
-
-
-
-
-
