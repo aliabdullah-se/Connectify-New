@@ -126,6 +126,8 @@ void NotificationPage::clearNotifications()
             continue;
 
         QWidget *w = item->widget();
+        // Keep the empty label for reuse. It is part of the page even when actual
+        // notifications are visible.
         if (w == emptyLabel)
             continue;
 
