@@ -186,7 +186,10 @@ public:
 class NormalUser : public User
 {
 public:
-    NormalUser() { role = "user"; }
+    NormalUser()
+    {
+        role = "user";
+    }
 
     NormalUser(int id, string username, string pass, string em = "")
     {
@@ -204,7 +207,10 @@ public:
 class Admin : public User
 {
 public:
-    Admin() { role = "admin"; }
+    Admin()
+    {
+        role = "admin";
+    }
 
     Admin(int id, string username, string pass, string em = "")
     {
@@ -298,7 +304,7 @@ public:
     string message;
     time_t timestamp;
     bool seen;
-    int kind;          // NotificationKind
+    int kind; // NotificationKind
     int relatedUserID; // e.g. friend-request sender when kind == NotifFriendRequest
 
     Notification()
@@ -339,8 +345,15 @@ public:
     void showNotifications(int userID, string userName);
 
     // UI accessors
-    int getCount() const { return notifCount; }
-    Notification *getAt(int i) const { return (i >= 0 && i < notifCount) ? notifications[i] : nullptr; }
+    int getCount() const
+    {
+        return notifCount;
+    }
+
+    Notification *getAt(int i) const
+    {
+        return (i >= 0 && i < notifCount) ? notifications[i] : nullptr;
+    }
 
     // Count unseen notifications for a user
     int countUnseen(int userID) const
@@ -418,7 +431,7 @@ struct UserReport
 {
     int reporterID;
     int reportedID;
-    string reason;      // WHY the user was reported (filled from dialog)
+    string reason; // WHY the user was reported (filled from dialog)
     time_t timestamp;
 };
 
