@@ -119,6 +119,8 @@ NotificationPage::NotificationPage(QWidget *parent) : QWidget(parent)
 void NotificationPage::clearNotifications()
 {
     // Remove only dynamic notification rows; keep persistent emptyLabel + stretch.
+    // Walk backwards while removing rows so shrinking the layout cannot skip an unvisited
+    // item.
     for (int i = listLayout->count() - 1; i >= 0; --i)
     {
         QLayoutItem *item = listLayout->itemAt(i);
