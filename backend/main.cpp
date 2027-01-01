@@ -339,9 +339,8 @@ void handleLikePost()
                 cout << "Post liked!" << endl;
                 if (target->userID != users[loggedInIndex]->userID)
                 {
-                    notifSystem.addNotification(
-                        target->userID,
-                        users[loggedInIndex]->userName + " ne aapki post like ki.");
+                    notifSystem.addNotification(target->userID, users[loggedInIndex]->userName +
+                                                                    " ne aapki post like ki.");
                 }
             }
             else
@@ -402,14 +401,13 @@ void handleCommentPost()
         {
             // Store the visible name with the comment text. A subsequent rename will leave
             // this attribution unchanged.
-            target->posts[i]->addComment(
-                users[loggedInIndex]->userName + ": " + comment);
+            target->posts[i]->addComment(users[loggedInIndex]->userName + ": " + comment);
             cout << "Comment added!" << endl;
             if (target->userID != users[loggedInIndex]->userID)
             {
-                notifSystem.addNotification(
-                    target->userID,
-                    users[loggedInIndex]->userName + " ne aapki post pe comment kiya.");
+                notifSystem.addNotification(target->userID,
+                                            users[loggedInIndex]->userName +
+                                                " ne aapki post pe comment kiya.");
             }
             found = true;
             break;
@@ -422,9 +420,7 @@ void handleCommentPost()
 
 void handleViewNotifications()
 {
-    notifSystem.showNotifications(
-        users[loggedInIndex]->userID,
-        users[loggedInIndex]->userName);
+    notifSystem.showNotifications(users[loggedInIndex]->userID, users[loggedInIndex]->userName);
     pause();
 }
 
@@ -481,68 +477,68 @@ void userDashboard()
 
         switch (choice)
         {
-        case 1:
-            handleSendRequest();
-            break;
-        case 2:
-            handleAcceptRequest();
-            break;
-        case 3:
-            handleRejectRequest();
-            break;
-        case 4:
-            handleFollow();
-            break;
-        case 5:
-            handleCreatePost();
-            break;
-        case 6:
-            handleShowMyPosts();
-            break;
-        case 7:
-            handleNewsFeed();
-            break;
-        case 8:
-            handleSendMessage();
-            break;
-        case 9:
-            handleViewInbox();
-            break;
-        case 10:
-            handleSearchUsers();
-            break;
-        case 11:
-            handleSearchPosts();
-            break;
-        case 12:
-            handleFriendList();
-            break;
-        case 13:
-            handleFollowingList();
-            break;
-        case 14:
-            handlePendingRequests();
-            break;
-        case 15:
-            handleLikePost();
-            break;
-        case 16:
-            handleCommentPost();
-            break;
-        case 17:
-            handleDeleteMyAccount();
-            return;
-        case 18:
-            handleViewNotifications();
-            break;
-        case 0:
-            cout << "Logged out successfully." << endl;
-            loggedInIndex = -1;
-            pause();
-            return;
-        default:
-            cout << "Invalid choice." << endl;
-            pause();
+            case 1:
+                handleSendRequest();
+                break;
+            case 2:
+                handleAcceptRequest();
+                break;
+            case 3:
+                handleRejectRequest();
+                break;
+            case 4:
+                handleFollow();
+                break;
+            case 5:
+                handleCreatePost();
+                break;
+            case 6:
+                handleShowMyPosts();
+                break;
+            case 7:
+                handleNewsFeed();
+                break;
+            case 8:
+                handleSendMessage();
+                break;
+            case 9:
+                handleViewInbox();
+                break;
+            case 10:
+                handleSearchUsers();
+                break;
+            case 11:
+                handleSearchPosts();
+                break;
+            case 12:
+                handleFriendList();
+                break;
+            case 13:
+                handleFollowingList();
+                break;
+            case 14:
+                handlePendingRequests();
+                break;
+            case 15:
+                handleLikePost();
+                break;
+            case 16:
+                handleCommentPost();
+                break;
+            case 17:
+                handleDeleteMyAccount();
+                return;
+            case 18:
+                handleViewNotifications();
+                break;
+            case 0:
+                cout << "Logged out successfully." << endl;
+                loggedInIndex = -1;
+                pause();
+                return;
+            default:
+                cout << "Invalid choice." << endl;
+                pause();
         }
     }
 }
@@ -559,38 +555,38 @@ void adminDashboard()
 
         switch (choice)
         {
-        case 1:
-        {
-            display(loggedInIndex);
-            pause();
-            break;
-        }
-        case 2:
-        {
-            string name;
-            cout << "Enter username to delete: ";
-            cin >> name;
-            adminDelete(loggedInIndex, name);
-            pause();
-            break;
-        }
-        case 3:
-            handleSearchUsers();
-            break;
-        case 4:
-            handleSearchPosts();
-            break;
-        case 5:
-            handleAdminViewAllPosts();
-            break;
-        case 0:
-            cout << "Logged out successfully." << endl;
-            loggedInIndex = -1;
-            pause();
-            return;
-        default:
-            cout << "Invalid choice." << endl;
-            pause();
+            case 1:
+            {
+                display(loggedInIndex);
+                pause();
+                break;
+            }
+            case 2:
+            {
+                string name;
+                cout << "Enter username to delete: ";
+                cin >> name;
+                adminDelete(loggedInIndex, name);
+                pause();
+                break;
+            }
+            case 3:
+                handleSearchUsers();
+                break;
+            case 4:
+                handleSearchPosts();
+                break;
+            case 5:
+                handleAdminViewAllPosts();
+                break;
+            case 0:
+                cout << "Logged out successfully." << endl;
+                loggedInIndex = -1;
+                pause();
+                return;
+            default:
+                cout << "Invalid choice." << endl;
+                pause();
         }
     }
 }
@@ -612,39 +608,39 @@ int main()
 
         switch (choice)
         {
-        case 1:
-            handleSignup();
-            break;
+            case 1:
+                handleSignup();
+                break;
 
-        case 2:
-            loggedInIndex = handleLogin();
-            if (loggedInIndex != -1)
-            {
-                // The console dispatch recognizes two spellings of the admin role and sends
-                // other values to the user dashboard.
-                if (users[loggedInIndex]->role == "admin" ||
-                    users[loggedInIndex]->role == "Admin")
-                    adminDashboard();
-                else
-                    userDashboard();
-            }
-            break;
+            case 2:
+                loggedInIndex = handleLogin();
+                if (loggedInIndex != -1)
+                {
+                    // The console dispatch recognizes two spellings of the admin role and sends
+                    // other values to the user dashboard.
+                    if (users[loggedInIndex]->role == "admin" ||
+                        users[loggedInIndex]->role == "Admin")
+                        adminDashboard();
+                    else
+                        userDashboard();
+                }
+                break;
 
-        case 0:
-            // ===== Save all data before exit =====
-            saveData();
+            case 0:
+                // ===== Save all data before exit =====
+                saveData();
 
-            cout << "\nGoodbye!\n";
-            // Each account needs destruction before releasing the array that holds its
-            // address.
-            for (int i = 0; i < userCount; i++)
-                delete users[i];
-            delete[] users;
-            return 0;
+                cout << "\nGoodbye!\n";
+                // Each account needs destruction before releasing the array that holds its
+                // address.
+                for (int i = 0; i < userCount; i++)
+                    delete users[i];
+                delete[] users;
+                return 0;
 
-        default:
-            cout << "Invalid choice." << endl;
-            pause();
+            default:
+                cout << "Invalid choice." << endl;
+                pause();
         }
     }
 }
