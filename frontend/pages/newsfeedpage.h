@@ -27,20 +27,14 @@ class FeedPostCard : public QFrame
 {
     Q_OBJECT
 public:
-    FeedPostCard(int postID,
-                 const QString &ownerName,
-                 const QString &ownerAvatarPath,
+    FeedPostCard(int postID, const QString &ownerName, const QString &ownerAvatarPath,
                  const QString &content,
                  const QString &imagePath, // "" if no image
                  const QString &videoPath, // "" if no video
-                 const QString &timeAgo,
-                 int likes,
-                 int comments,
+                 const QString &timeAgo, int likes, int comments,
                  bool canInteract, // false if not friend/self
-                 bool isLikedByMe = false,
-                 const QStringList &commentsList = QStringList(),
-                 bool isOwnPost = false,
-                 QWidget *parent = nullptr);
+                 bool isLikedByMe = false, const QStringList &commentsList = QStringList(),
+                 bool isOwnPost = false, QWidget *parent = nullptr);
 
     void updateLikes(int newCount);
 
@@ -71,18 +65,10 @@ public:
                          const QString &email = QString());
 
     // ── Add a post to the feed (call in timestamp order, latest first) ──
-    void addPost(int postID,
-                 const QString &ownerName,
-                 const QString &ownerAvatarPath,
-                 const QString &content,
-                 const QString &imagePath,
-                 const QString &videoPath,
-                 const QString &timeAgo,
-                 int likes,
-                 int comments,
-                 bool canInteract = true,
-                 bool isLikedByMe = false,
-                 const QStringList &commentsList = QStringList(),
+    void addPost(int postID, const QString &ownerName, const QString &ownerAvatarPath,
+                 const QString &content, const QString &imagePath, const QString &videoPath,
+                 const QString &timeAgo, int likes, int comments, bool canInteract = true,
+                 bool isLikedByMe = false, const QStringList &commentsList = QStringList(),
                  bool isOwnPost = false);
 
     // ── Clear feed (call before refresh) ──
@@ -100,7 +86,8 @@ signals:
     // User typed text (+optional image) and clicked Post
     // → call: Post* p = new Post(nextID++, content.toStdString());
     //          users[loggedInIndex]->createPost(p);
-    void createPostClicked(const QString &content, const QString &imagePath, const QString &videoPath);
+    void createPostClicked(const QString &content, const QString &imagePath,
+                           const QString &videoPath);
 
     // User clicked ❤️ Like
     // → find post by postID in users array, call post->like()
@@ -136,8 +123,8 @@ private:
     QLabel *navUserNameLabel;
     QLabel *navUserEmailLabel;
     QLabel *navAvatarLabel;
-    QPushButton *m_notifBtn;      // sidebar notification button
-    QLabel      *m_notifBadge;    // red badge label overlaid on notifBtn
+    QPushButton *m_notifBtn; // sidebar notification button
+    QLabel *m_notifBadge; // red badge label overlaid on notifBtn
 
     // ── Create post box ────────────────────────────────
     QTextEdit *postInput;
