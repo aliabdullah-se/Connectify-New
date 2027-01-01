@@ -157,6 +157,8 @@ void NotificationPage::loadNotifications(int userID)
         const QString msg = QString::fromStdString(n->message);
         // A request without a sender ID can still display its message, but
         // the action buttons need an ID to identify the other account.
+        // A request needs a usable sender ID before the row can offer accept and decline
+        // actions.
         if (n->kind == NotifFriendRequest && n->relatedUserID >= 0)
         {
             FriendRequestNotifRow *fr = new FriendRequestNotifRow(msg, timeStr, n->relatedUserID);
